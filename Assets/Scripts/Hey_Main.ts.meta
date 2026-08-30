@@ -1,0 +1,123 @@
+- !<AssetImportMetadata/262d1ccb-5430-40dd-b81e-2122da2f2a14>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> a034ec16-4493-4d34-b7da-79b359ec7827
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> a034ec16-4493-4d34-b7da-79b359ec7827
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> fe1f9fc8-f9bf-4839-a37c-2037ed951269
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/fe1f9fc8-f9bf-4839-a37c-2037ed951269>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  ComponentUid: dabe3e14-1fb0-4ad9-b84c-9fd69e6e9622
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    contactRadiusCm: false
+    debugColliders: false
+    editorCaptureForceSuccess: false
+    editorCaptureMode: false
+    editorCaptureRealSuccessTest: false
+    editorCaptureReplayArrival: false
+    editorCaptureReplayMemoryReturn: false
+    editorCaptureReplayReveal: false
+    editorCaptureResetState: false
+    editorGestureDepthCm: false
+    editorGestureVisualScale: false
+    editorMessageCardCloserCm: false
+    editorMessageCardScale: false
+    internetModule: false
+    microphoneTrack: false
+    palmVisualSlot: false
+    presenceRoot: false
+    relayUI: false
+    remoteMediaModule: false
+    targetAnchor: false
+    threadUI: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - targetAnchor: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      palmVisualSlot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      relayUI: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      presenceRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      threadUI: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      microphoneTrack: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      internetModule: !<reference.InternetModule> 00000000-0000-0000-0000-000000000000
+      remoteMediaModule: !<reference.RemoteMediaModule> 00000000-0000-0000-0000-000000000000
+      contactRadiusCm: !<float> 8.000000
+      debugColliders: false
+      editorGestureDepthCm: !<float> 45.000000
+      editorGestureVisualScale: 1.300000
+      editorMessageCardScale: 1.300000
+      editorMessageCardCloserCm: !<float> 7.000000
+      editorCaptureMode: true
+      editorCaptureRealSuccessTest: false
+      editorCaptureReplayArrival: false
+      editorCaptureForceSuccess: false
+      editorCaptureReplayReveal: false
+      editorCaptureReplayMemoryReturn: false
+      editorCaptureResetState: false
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @ui {"widget":"label", "label":"<span style=\"color: #FBBF24;\">Hey — receiver</span>"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"label", "label":"<span style=\"color: #60A5FA;\">References</span>"}'
+    - '// @ui {"widget":"group_start", "label":"References"}'
+    - '// @input SceneObject targetAnchor {"hint":"World-space point that the tracked palm must reach"}'
+    - '// @input SceneObject palmVisualSlot {"hint":"Unit-scale authored wrapper that receives the generated palm prefab"}'
+    - '// @input AssignableType_1 relayUI {"hint":"World-space UI component that owns waiting and revealed text"}'
+    - '// @input SceneObject presenceRoot {"hint":"Identity world that owns one movable Presence per sender"}'
+    - '// @input AssignableType_2 threadUI {"hint":"Lightweight read-memory timeline shown beside a selected Presence"}'
+    - '// @input Asset.AudioTrackAsset microphoneTrack {"hint":"Audio From Microphone asset used for short Specs voice replies"}'
+    - '// @input Asset.InternetModule internetModule {"hint":"Internet module used to resolve remote voice-note URLs"}'
+    - '// @input Asset.RemoteMediaModule remoteMediaModule {"hint":"Remote Media module used to decode downloaded voice notes"}'
+    - '// @ui {"widget":"group_end"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"label", "label":"<span style=\"color: #60A5FA;\">Contact</span>"}'
+    - '// @ui {"widget":"group_start", "label":"Contact"}'
+    - '// @input float contactRadiusCm = 12 {"hint":"Maximum palm-center distance from the target that counts as contact, in centimeters", "widget":"slider", "min":6, "max":20, "step":0.5}'
+    - '// @input bool debugColliders {"hint":"Show any physics debug shapes beneath this component; currently no collider is needed"}'
+    - '// @ui {"widget":"group_end"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"label", "label":"<span style=\"color: #60A5FA;\">Editor Webcam Preview</span>"}'
+    - '// @ui {"widget":"group_start", "label":"Editor Webcam Preview"}'
+    - '// @input float editorGestureDepthCm = 45 {"label":"Gesture Distance (cm)", "hint":"Editor webcam only. Smaller values place the unread gesture nearer to the webcam. Production Specs stays at 96 cm.", "widget":"slider", "min":30, "max":100, "step":1}'
+    - '// @input float editorGestureVisualScale = 1.3 {"label":"Gesture Visual Scale", "hint":"Editor webcam only. Increase this if the virtual gesture still looks smaller than your real tracked hand.", "widget":"slider", "min":0.8, "max":2.5, "step":0.05}'
+    - '// @input float editorMessageCardScale = 0.3 {"label":"Message Card Scale", "hint":"Editor Preview only. Scales the compact reveal/message card. Production Specs remains 1.0.", "widget":"slider", "min":0.2, "max":1.8, "step":0.05}'
+    - '// @input float editorMessageCardCloserCm = -4 {"label":"Message Card Depth Offset (cm)", "hint":"Editor Preview only. Negative moves the reveal card farther away; positive moves it closer. The gesture contact target does not move.", "widget":"slider", "min":-18, "max":18, "step":1}'
+    - '// @ui {"widget":"group_end"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"label", "label":"<span style=\"color: #F59E0B;\">Editor Capture</span>"}'
+    - '// @ui {"widget":"group_start", "label":"Editor Capture"}'
+    - '// @input bool editorCaptureMode = true {"label":"Enable Capture Controls", "hint":"Editor Preview only. Has no effect on production Specs."}'
+    - '// @input bool editorCaptureRealSuccessTest {"label":"Real Success Test (writes opened_at)", "hint":"OFF is Visual Only and never writes to Supabase. Turn ON only for an intentional end-to-end acknowledgement test."}'
+    - "// @input bool editorCaptureReplayArrival {\"label\":\"Replay Gesture Arrival\", \"hint\":\"Editor Preview only. Toggle on to replay the current Relay's waiting/materialization state.\"}"
+    - '// @input bool editorCaptureForceSuccess {"label":"Force Gesture Success", "hint":"Editor Preview only. Calls the same post-recognition success path as a real gesture."}'
+    - '// @input bool editorCaptureReplayReveal {"label":"Replay Message Reveal", "hint":"Editor Preview only. Re-enters the real reveal sequence for the current Relay."}'
+    - '// @input bool editorCaptureReplayMemoryReturn {"label":"Replay Memory Return", "hint":"Editor Preview only. Re-enters reveal, then advances to the existing memory-flight transition."}'
+    - '// @input bool editorCaptureResetState {"label":"Reset Capture State", "hint":"Editor Preview only. Restores the saved Relay to its waiting beauty-shot state."}'
+    - '// @ui {"widget":"group_end"}'

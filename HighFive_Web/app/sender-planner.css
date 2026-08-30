@@ -1,0 +1,185 @@
+/* Sender-only restoration of the 02ab302 "more update on web design" paper direction. */
+.hey-send-shell {
+  --planner-ink: #202024;
+  --planner-muted: #66636b;
+  --planner-paper: #faf9f4;
+  --planner-grid: rgba(89, 91, 102, .1);
+  --planner-coral: #efc4d2;
+  min-height: 100svh;
+  padding: 18px 18px 26px !important;
+  background-color: var(--planner-paper);
+  background-image: linear-gradient(var(--planner-grid) 1px, transparent 1px), linear-gradient(90deg, var(--planner-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--planner-ink);
+  font-family: var(--font-afacad), Afacad, sans-serif;
+}
+.hey-send-shell .hey-send-header {
+  width: min(940px, 100%) !important;
+  height: auto;
+  margin: 0 auto;
+  padding: 0 5px 13px !important;
+}
+.hey-send-shell .highfive-brand-copy strong,
+.hey-send-shell .highfive-brand-copy small,
+.hey-send-shell .highfive-stage h1,
+.hey-send-shell .highfive-lead,
+.hey-send-shell .highfive-gesture-tabs button,
+.hey-send-shell .highfive-capture-copy strong,
+.hey-send-shell .highfive-field textarea,
+.hey-send-shell .highfive-primary {
+  font-family: var(--font-afacad), Afacad, sans-serif !important;
+}
+.hey-send-shell .highfive-brand-copy strong { font-size: 25px !important; font-weight: 700 !important; letter-spacing: -.04em !important; }
+.hey-send-shell .highfive-brand-copy small { color: var(--planner-muted) !important; font-size: 14px !important; }
+.hey-send-shell .hey-send-panel.highfive-card {
+  width: min(940px, 100%) !important;
+  min-height: 650px;
+  margin: 0 auto;
+  border: 1px solid rgba(77,80,67,.025) !important;
+  border-radius: 10px !important;
+  background-color: rgba(250,249,244,.62) !important;
+  background-image: linear-gradient(rgba(119,123,105,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(119,123,105,.08) 1px, transparent 1px) !important;
+  background-size: 24px 24px !important;
+  box-shadow: 0 8px 24px rgba(62,63,53,.035) !important;
+  backdrop-filter: none;
+}
+.hey-send-shell .hey-send-panel .highfive-stage {
+  width: min(820px, calc(100% - 48px)) !important;
+  padding: 50px 0 62px !important;
+}
+.hey-send-shell .hey-send-panel .highfive-stage h1 {
+  display: table;
+  width: fit-content;
+  margin: 10px 0 !important;
+  padding: 0 .08em;
+  background-image: linear-gradient(177deg, transparent 0, transparent 68%, rgba(255,230,109,.52) 68%, rgba(255,230,109,.52) 86%, transparent 86%);
+  background-repeat: no-repeat;
+  color: var(--planner-ink);
+  font-size: clamp(48px, 7vw, 68px) !important;
+  font-weight: 700;
+  letter-spacing: -.055em;
+  line-height: .96;
+}
+.hey-send-shell .highfive-lead { max-width: 590px; color: var(--planner-muted) !important; font-size: 18px !important; font-weight: 400; line-height: 1.35; }
+.hey-send-shell .highfive-gesture-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 174px)) !important;
+  justify-content: center;
+  gap: 18px !important;
+  margin: 31px 0 30px !important;
+}
+.hey-send-shell .highfive-gesture-tabs button {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  width: auto;
+  height: 148px;
+  min-height: 148px !important;
+  grid-template: auto auto auto / 1fr;
+  align-content: center;
+  align-items: center;
+  justify-items: center;
+  row-gap: 5px;
+  padding: 20px 12px 14px !important;
+  overflow: visible;
+  border: 0 !important;
+  border-radius: 2px !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: var(--planner-ink);
+  transform: none;
+}
+.hey-send-shell .highfive-gesture-tabs button:nth-child(1) { background-color: #f3e6a2 !important; transform: rotate(-.8deg); }
+.hey-send-shell .highfive-gesture-tabs button:nth-child(2) { background-color: #efc4d2 !important; transform: rotate(.5deg); }
+.hey-send-shell .highfive-gesture-tabs button:nth-child(3) { background-color: #bfdcd3 !important; transform: rotate(-.4deg); }
+.hey-send-shell .highfive-gesture-tabs button:nth-child(4) { background-color: #cad0ea !important; transform: rotate(.7deg); }
+.hey-send-shell .highfive-gesture-tabs button::after {
+  position: absolute;
+  z-index: 3;
+  top: -11px;
+  left: 50%;
+  display: block;
+  width: 50px;
+  height: 19px;
+  border: 1px solid rgba(104,91,65,.17);
+  border-radius: 1px;
+  background: rgba(255,249,218,.94);
+  box-shadow: 0 2px 4px rgba(70,58,34,.14);
+  content: "";
+  transform: translateX(-50%) rotate(-2deg);
+}
+.hey-send-shell .highfive-gesture-tabs button > span {
+  display: block;
+  width: 50px;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+  font-size: 54px;
+  line-height: 1;
+  text-align: center;
+  filter: none;
+}
+.hey-send-shell .highfive-gesture-tabs button strong { width: 100%; color: #17171c; font-size: 17px; font-weight: 800; line-height: 1.08; text-align: center; white-space: normal; }
+.hey-send-shell .highfive-gesture-tabs button small { margin: 0; color: #77747c; font-size: 13px; font-style: italic; font-weight: 550; line-height: 1.15; text-align: center; }
+.hey-send-shell .highfive-gesture-tabs button:hover:not(:disabled) { box-shadow: 0 7px 15px rgba(71,67,57,.09) !important; transform: translateY(-3px) !important; }
+.hey-send-shell .highfive-gesture-tabs button.is-selected { outline: 0 !important; box-shadow: 0 12px 22px rgba(71,67,57,.14) !important; filter: none; transform: translateY(-5px) scale(1.02) !important; }
+.hey-send-shell .highfive-capture-copy { margin: 38px 3px 34px !important; }
+.hey-send-shell .highfive-capture-copy > div { display: block !important; }
+.hey-send-shell .highfive-capture-copy > div > span { display: none !important; }
+.hey-send-shell .highfive-capture-copy strong { color: #4f4d54; font-size: 22px; font-weight: 700; }
+.hey-send-shell .highfive-capture-copy p { margin: 8px 0 0 3px; color: var(--planner-muted); font-size: 16px; line-height: 1.4; }
+.hey-send-shell .highfive-camera { border: 0 !important; outline: 0; border-radius: 14px !important; background: transparent; box-shadow: 0 16px 38px rgba(55,49,65,.14) !important; }
+.hey-send-shell .highfive-camera::after { display: none; }
+.hey-send-shell .highfive-camera-cover { background: rgba(250,247,252,.9); color: var(--planner-ink); }
+.hey-send-shell .highfive-camera-error p { color: var(--planner-muted); }
+.hey-send-shell .highfive-back { margin: -8px 0 30px; padding: 10px 3px; border: 0; border-radius: 0; background: transparent; color: #6d625a; font-family: var(--font-afacad), Afacad, sans-serif; font-size: 20px; font-weight: 650; }
+.hey-send-shell .hey-send-panel .highfive-form-stage {
+  width: min(700px, calc(100% - 52px)) !important;
+  margin: 32px auto !important;
+  padding: 62px 58px 66px !important;
+  border: 1px solid rgba(75,77,65,.18) !important;
+  border-radius: 4px !important;
+  background-color: #fffdf9 !important;
+  background-image: linear-gradient(90deg, transparent 0, transparent 45px, rgba(210,124,99,.24) 45px, rgba(210,124,99,.24) 46px, transparent 46px), repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgba(108,116,99,.15) 31px, rgba(108,116,99,.15) 32px) !important;
+  box-shadow: 7px 9px 0 rgba(65,67,55,.09) !important;
+}
+.hey-send-shell .highfive-form-stage::after { display: none !important; }
+.hey-send-shell .hey-send-panel .highfive-form-stage h1 { font-size: clamp(46px, 7vw, 60px) !important; }
+.hey-send-shell .highfive-form-section-title { margin: 6px 0 30px; color: var(--planner-ink); font-size: 24px; font-weight: 700; }
+.hey-send-shell .highfive-field > span,
+.hey-send-shell .highfive-emoji-field legend { color: #5f6058; font-size: 14px; font-style: italic; font-weight: 600; }
+.hey-send-shell .highfive-field textarea {
+  min-height: 132px;
+  padding: 7px 3px 28px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--planner-ink);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 32px;
+}
+.hey-send-shell .highfive-emoji-field { margin: 30px 0 !important; padding: 18px !important; border: 1px solid rgba(75,77,65,.15) !important; border-radius: 6px !important; background: #e8e1f2 !important; box-shadow: 3px 4px 0 rgba(65,67,55,.08) !important; }
+.hey-send-shell .highfive-emoji-field legend { float: left; width: 100%; margin: 0 0 12px; padding: 0; }
+.hey-send-shell .highfive-emoji-options { clear: both; border: 0 !important; border-radius: 0 !important; background: transparent !important; }
+.hey-send-shell .highfive-emoji-options button { border-radius: 6px; background: rgba(255,254,246,.66); }
+.hey-send-shell .highfive-emoji-options button.is-selected { outline: 2px solid #4a3d34; outline-offset: 0; background: #f3e6a2 !important; box-shadow: none; }
+.hey-send-shell .highfive-primary { width: auto !important; min-width: 148px; min-height: 43px; margin-left: auto; padding: 0 20px; border: 1px solid #202024; border-radius: 7px !important; background: #f3e6a2 !important; box-shadow: 3px 4px 0 rgba(65,67,55,.13) !important; color: #202024; font-size: 14px; font-weight: 700; }
+.hey-send-shell .highfive-form-hint { color: var(--planner-muted); font-size: 13px; font-style: italic; }
+@media (max-width: 700px) {
+  .hey-send-shell { padding: 8px 5px 14px !important; }
+  .hey-send-shell .hey-send-panel.highfive-card { border-radius: 7px !important; }
+  .hey-send-shell .hey-send-panel .highfive-stage { width: calc(100% - 16px) !important; padding-top: 40px !important; }
+  .hey-send-shell .hey-send-panel .highfive-stage h1 { font-size: 45px !important; }
+  .hey-send-shell .highfive-gesture-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 7px !important; margin: 25px 0 27px !important; }
+  .hey-send-shell .highfive-gesture-tabs button { height: 112px; min-height: 112px !important; padding: 15px 3px 10px !important; }
+  .hey-send-shell .highfive-gesture-tabs button > span { width: auto; font-size: 34px; }
+  .hey-send-shell .highfive-gesture-tabs button::after { top: -8px; width: 34px; height: 14px; }
+  .hey-send-shell .highfive-gesture-tabs button strong { margin-top: 6px; font-size: 12px; }
+  .hey-send-shell .highfive-gesture-tabs button small { margin-top: 3px; color: #34333a; font-size: 10px; }
+  .hey-send-shell .hey-send-panel .highfive-form-stage { width: calc(100% - 10px) !important; margin: 8px auto !important; padding: 48px 20px !important; background-image: linear-gradient(90deg, transparent 0, transparent 17px, rgba(210,124,99,.2) 17px, rgba(210,124,99,.2) 18px, transparent 18px), repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgba(108,116,99,.14) 31px, rgba(108,116,99,.14) 32px) !important; }
+}

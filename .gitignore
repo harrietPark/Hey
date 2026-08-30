@@ -1,0 +1,78 @@
+# Shipped by Lens Studio
+
+# The lines below are automatically generated and updated by Lens Studio.
+# Please do not modify them manually, as changes will be overwritten each time!
+# If you want to make changes to this file, please put them either above or below this section.
+
+Cache/**
+PluginsUserPreferences/**
+Support/**
+BackUp/**
+Workspaces/**
+.vscode/**
+/jsconfig.json
+/tsconfig.json
+.DS_Store
+/spk_debug_key.pem
+*.lock
+
+# Shipped by Lens Studio
+# BEGIN Lens Studio managed Agents-Docs block
+.mcp.json
+.cursor/mcp.json
+.vscode/mcp.json
+.codex/config.toml
+.claude/settings.local.json
+# END Lens Studio managed Agents-Docs block
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Lens Studio temporary / lock files
+*.lock
+*.esproj.*.lock
+
+# Logs
+*.log
+
+# IDE / editor
+.vscode/
+.idea/
+
+# Node / tooling
+node_modules/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Private local backups (never publish)
+.private-backup/
+private-backup/
+
+# Lens Studio generated snapshots and local state
+.virtual-scene.json
+tempAssetGen/
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*~
+
+# Build / generated output
+dist/
+build/
+.next/
+.vercel/
+coverage/
