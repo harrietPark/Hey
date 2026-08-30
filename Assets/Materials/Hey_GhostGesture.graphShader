@@ -1,0 +1,218 @@
+SchemaVersion: 1
+Nodes:
+  ChildNodes:
+    Node1:
+      DependencyIndex: 1
+      LevelID: 1
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        Channels:
+          ItemIndex: 1
+          ItemList: "xyzw : rgba : xyz : rgb : xy : x"
+        Default:
+          Variable: [0.45, 0.76, 1.0, 0.32]
+        EnableMax:
+          Variable: false
+        EnableMin:
+          Variable: false
+        Group:
+          String: Ghost Gesture
+        Max:
+          Variable: 1.0
+        Min:
+          Variable: 0.0
+        Output:
+          IOType: 1
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        ScriptName:
+          String: baseColor
+        SortIndex:
+          Variable: 0
+        Step:
+          Variable: 0.009999999776482582
+        Title:
+          String: Sender Color and Coherence
+        Tooltip:
+          String: RGB inherits the sender Presence; alpha drives materialization and approach coherence
+      PositionX: -340
+      PositionY: 130
+      TemplateID: nodes_inputs_parameters_float
+      Title1: Float Parameter
+      Title2: Sender Color and Coherence
+    Node2:
+      DependencyIndex: 2
+      LevelID: 0
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        Code:
+          ClassType1: TEXT
+          String: |-
+            input_vec4 colorInput1;
+            output_vec4 result;
+
+            void main()
+            {
+            	vec3 worldPosition = system.getSurfacePositionWorldSpace();
+            	vec3 objectPosition = system.getSurfacePositionObjectSpace();
+            	vec3 normal = normalize(system.getSurfaceNormalWorldSpace());
+            	vec3 viewDirection = normalize(system.getCameraPosition() - worldPosition);
+            	float facing = abs(dot(normal, viewDirection));
+            	float fresnel = pow(clamp(1.0 - facing, 0.0, 1.0), 1.65);
+            	float softEdge = smoothstep(0.05, 0.92, fresnel);
+            	float time = system.getTimeElapsed();
+            	float coherence = clamp(colorInput1.a, 0.0, 1.0);
+
+            	vec3 sender = colorInput1.rgb;
+            	vec3 violet = mix(sender, vec3(0.62, 0.42, 1.0), 0.38);
+            	vec3 pink = mix(sender, vec3(1.0, 0.52, 0.76), 0.24);
+            	float drift = 0.5 + 0.5 * sin(
+            		objectPosition.x * 5.2
+            		+ objectPosition.y * 3.1
+            		- objectPosition.z * 4.3
+            		+ time * 0.34
+            	);
+            	vec3 edgeColor = mix(sender, violet, drift);
+            	edgeColor = mix(edgeColor, pink, softEdge * (0.12 + 0.16 * drift));
+
+            	float broadNoise = 0.5 + 0.5 * sin(
+            		objectPosition.x * 7.1
+            		- objectPosition.y * 4.7
+            		+ objectPosition.z * 5.3
+            		+ time * 0.48
+            	);
+            	float fineNoise = 0.5 + 0.5 * sin(
+            		objectPosition.x * 15.0
+            		+ objectPosition.y * 11.0
+            		- time * 0.71
+            	);
+            	float fragments = mix(broadNoise, fineNoise, 0.24);
+            	float formation = smoothstep(0.36 - coherence * 0.28, 0.88 - coherence * 0.18, fragments);
+
+            	float coreAlpha = (0.010 + coherence * 0.018) * (0.34 + 0.66 * formation);
+            	float edgeAlpha = softEdge * (0.24 + coherence * 0.30) * (0.56 + 0.44 * formation);
+            	float breathing = 0.94 + 0.06 * sin(time * 1.08 + objectPosition.y * 1.7);
+            	float alpha = clamp((coreAlpha + edgeAlpha) * breathing, 0.0, 0.64);
+
+            	vec3 coreColor = mix(sender, violet, 0.16 + 0.12 * drift);
+            	vec3 color = coreColor * (0.50 + coherence * 0.20);
+            	color = mix(color, edgeColor * (1.36 + coherence * 0.42), softEdge);
+            	color += pink * softEdge * drift * 0.18;
+            	color += sender * formation * coherence * 0.06;
+            	result = vec4(color, alpha);
+            }
+        CustomCodeNodeAsset:
+          ClassType1: REFUID
+          String: ""
+        Description:
+          ClassType1: TEXT
+          String: Sender-colored fragmented afterimage with a transparent core and readable soft Fresnel edge
+        Examples:
+          ItemIndex: 0
+          ItemList: "Custom : Input/Output/Global Types : Extra Functions : Procedural Execution : Lighting Loop : System Built-In Values/Functions"
+        ID:
+          Variable: 0
+        Locked:
+          Variable: false
+        Stage:
+          ItemIndex: 1
+          ItemList: "Vertex : Pixel"
+        Title:
+          String: Ghost Gesture Surface
+        UseExternalFile:
+          Variable: false
+        colorInput1:
+          Connection0:
+            NodeLevelID: 1
+            PortID: Output
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        ngs_Height:
+          Variable: 400
+        ngs_Version:
+          String: 0.1.0
+        result:
+          IOType: 1
+          Variable: [0.0, 0.0, 0.0, 0.0]
+      PositionX: -62
+      PositionY: 94
+      TemplateID: node_util_custom
+      TemplateVersionMinor: 2
+      Title1: Ghost Gesture Surface
+    Node3:
+      DependencyIndex: 3
+      LevelID: 4
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        Depth:
+          Variable: 1.0
+        DepthMode:
+          ItemIndex: 0
+          ItemList: "Non-Linear - Normalized [0 to 1] : Linear - Normalized [-1 to 1] : View Space - Non-Normalized [-near to -far]"
+        DontFreezeSpec:
+          Variable: false
+        FinalColor:
+          ClassType1: COLOR
+          Connection0:
+            NodeLevelID: 0
+            PortID: result
+          Variable: [1.0, 1.0, 1.0, 1.0]
+        FinalColor1:
+          ClassType1: COLOR
+          Variable: [1.0, 1.0, 1.0, 1.0]
+        FinalColor2:
+          ClassType1: COLOR
+          Variable: [1.0, 1.0, 1.0, 1.0]
+        FinalColor3:
+          ClassType1: COLOR
+          Variable: [1.0, 1.0, 1.0, 1.0]
+        GSplatPointSize:
+          Variable: 0.0
+        GSplatRotation:
+          Variable: [0.0, 0.0, 0.0, 1.0]
+        GSplatScale:
+          Variable: [0.0, 0.0, 0.0]
+        Motion Vector Pass:
+          ItemIndex: 2
+          ItemList: "Write Velocity and Depth : Discard Velocity but Write Depth : Discard Velocity and Depth"
+        Negative:
+          Variable: false
+        PrevWorldPosition:
+          Variable: [0.0, 0.0, 0.0]
+        RayDirection:
+          Variable: [0.0, 1.0, 0.0]
+        RayOrigin:
+          Variable: [0.0, 0.0, 0.0]
+        ShowPrevPos:
+          Variable: false
+        Targets:
+          ItemIndex: 0
+          ItemList: "1 : 2 : 3 : 4"
+        Type:
+          ItemIndex: 0
+          ItemList: "3D : Post Effect : Hair : Gaussian Splatting"
+        WorldNormal:
+          Variable: [0.0, 1.0, 0.0]
+        WorldPosition:
+          Variable: [0.0, 0.0, 0.0]
+        WorldTangent:
+          Variable: [0.0, 0.0, 1.0]
+        WriteDepth:
+          Variable: false
+      PositionX: 225
+      PositionY: 94
+      TemplateID: nodes_main_graph
+      Title1: Shader
+      Title2: 3D
+  IsSubGraph0: true
+  IsSubGraph1: true
+  IsSubGraph2: true
+  IsSubGraph3: true
+  LevelID: 0
+  NodeType: 3
+  PositionX: 0
+  PositionY: 0
+  TemplateID: nodes_main_subgraph
+  Title1: ""
+SystemID: dev.snap.shaders

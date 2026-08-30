@@ -1,0 +1,528 @@
+/* Final paper direction. Kept separate so local previews always receive a fresh style asset. */
+:root {
+  --planner-ink: #202024;
+  --planner-muted: #66636b;
+  --planner-paper: #faf9f4;
+  --planner-grid: rgba(89, 91, 102, 0.1);
+  --planner-blue: #cad0ea;
+  --planner-coral: #efc4d2;
+  --planner-yellow: #f3e6a2;
+  --planner-sage: #bfdcd3;
+  --planner-lilac: #ded5ef;
+}
+
+body {
+  background-color: var(--planner-paper) !important;
+  background-image:
+    linear-gradient(var(--planner-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--planner-grid) 1px, transparent 1px) !important;
+  background-size: 24px 24px !important;
+  color: var(--planner-ink) !important;
+  font-family: var(--font-afacad), "Afacad", sans-serif !important;
+}
+
+.highfive-shell {
+  padding: 18px 18px 26px !important;
+}
+
+.highfive-brand {
+  width: min(940px, 100%) !important;
+  padding-bottom: 13px !important;
+}
+
+.highfive-mark {
+  width: 40px !important;
+  height: 40px !important;
+  border: 1px solid rgba(60, 63, 53, 0.2) !important;
+  border-radius: 8px !important;
+  background: var(--planner-yellow) !important;
+  box-shadow: 3px 4px 0 rgba(67, 70, 57, 0.1) !important;
+  color: var(--planner-ink) !important;
+  font-family: var(--font-afacad), "Afacad", sans-serif !important;
+  font-size: 24px !important;
+  font-weight: 700 !important;
+}
+
+.highfive-brand-copy strong,
+.highfive-brand-copy small,
+.highfive-stage h1,
+.highfive-form-stage h1,
+.highfive-sent-stage h1,
+.highfive-lead,
+.highfive-eyebrow,
+.highfive-gesture-tabs button,
+.highfive-gesture-tabs button strong,
+.highfive-capture-copy strong,
+.highfive-field input,
+.highfive-field textarea,
+.highfive-voice-heading strong,
+.highfive-primary,
+.highfive-secondary,
+.highfive-shell footer {
+  font-family: var(--font-afacad), "Afacad", sans-serif !important;
+}
+
+.highfive-brand-copy strong {
+  color: var(--planner-ink) !important;
+  font-size: 25px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.04em !important;
+}
+
+.highfive-brand-copy small {
+  color: var(--planner-muted) !important;
+  font-size: 14px !important;
+}
+
+.highfive-card {
+  width: min(940px, 100%) !important;
+  border: 1px solid rgba(77, 80, 67, 0.025) !important;
+  border-radius: 10px !important;
+  background-color: rgba(250, 249, 244, 0.62) !important;
+  background-image:
+    linear-gradient(rgba(119, 123, 105, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(119, 123, 105, 0.08) 1px, transparent 1px) !important;
+  background-size: 24px 24px !important;
+  box-shadow: 0 8px 24px rgba(62, 63, 53, 0.035) !important;
+}
+
+.highfive-stage {
+  width: min(820px, calc(100% - 48px)) !important;
+  padding: 50px 0 62px !important;
+}
+
+.highfive-stage h1 {
+  margin: 10px 0 10px !important;
+  color: var(--planner-ink) !important;
+  font-size: clamp(48px, 7vw, 68px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.055em !important;
+  line-height: 0.96 !important;
+}
+
+.highfive-eyebrow {
+  display: none !important;
+}
+
+.highfive-lead {
+  max-width: 590px !important;
+  color: var(--planner-muted) !important;
+  font-size: 21px !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.012em !important;
+  line-height: 1.35 !important;
+}
+
+.highfive-stage > h1 {
+  display: table !important;
+  width: fit-content !important;
+  padding: 0 0.08em !important;
+  background-image: linear-gradient(
+    177deg,
+    transparent 0,
+    transparent 68%,
+    rgba(255, 230, 109, 0.52) 68%,
+    rgba(255, 230, 109, 0.52) 86%,
+    transparent 86%
+  ) !important;
+  background-repeat: no-repeat !important;
+}
+
+.highfive-gesture-tabs {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 174px)) !important;
+  justify-content: center !important;
+  gap: 18px !important;
+  margin: 31px 0 30px !important;
+}
+
+.highfive-gesture-tabs button {
+  position: relative !important;
+  display: grid !important;
+  min-width: 0 !important;
+  height: 148px !important;
+  min-height: 148px !important;
+  grid-template: auto auto auto / 1fr !important;
+  align-content: center !important;
+  align-items: center !important;
+  justify-items: center !important;
+  row-gap: 5px !important;
+  padding: 20px 12px 14px !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 2px !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: var(--planner-ink) !important;
+  transform: none !important;
+}
+
+.highfive-gesture-tabs button:nth-child(1) { background-color: #f3e6a2 !important; transform: rotate(-0.8deg) !important; }
+.highfive-gesture-tabs button:nth-child(2) { background-color: #efc4d2 !important; transform: rotate(0.5deg) !important; }
+.highfive-gesture-tabs button:nth-child(3) { background-color: #bfdcd3 !important; transform: rotate(-0.4deg) !important; }
+.highfive-gesture-tabs button:nth-child(4) { background-color: #cad0ea !important; transform: rotate(0.7deg) !important; }
+
+.highfive-gesture-tabs button::after {
+  position: absolute !important;
+  top: -11px !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: 50% !important;
+  display: block !important;
+  z-index: 3 !important;
+  width: 50px !important;
+  height: 19px !important;
+  border: 1px solid rgba(104, 91, 65, 0.17) !important;
+  border-radius: 1px !important;
+  background: rgba(255, 249, 218, 0.94) !important;
+  box-shadow: 0 2px 4px rgba(70, 58, 34, 0.14) !important;
+  content: "" !important;
+  transform: translateX(-50%) rotate(-2deg) !important;
+}
+
+.highfive-gesture-tabs button:nth-child(1)::after { top: -8px !important; left: 38% !important; width: 46px !important; transform: translateX(-50%) rotate(4deg) !important; }
+.highfive-gesture-tabs button:nth-child(2)::after { top: -12px !important; left: 61% !important; width: 53px !important; transform: translateX(-50%) rotate(-5deg) !important; }
+.highfive-gesture-tabs button:nth-child(3)::after { top: -7px !important; left: 46% !important; width: 49px !important; transform: translateX(-50%) rotate(2deg) !important; }
+.highfive-gesture-tabs button:nth-child(4)::after { top: -10px !important; left: 57% !important; width: 45px !important; transform: translateX(-50%) rotate(-3.5deg) !important; }
+
+.highfive-gesture-tabs button > span {
+  display: block !important;
+  width: 50px !important;
+  height: auto !important;
+  grid-row: auto !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 54px !important;
+  line-height: 1 !important;
+  text-align: center !important;
+  filter: none !important;
+}
+
+.highfive-gesture-tabs button strong {
+  min-width: 0 !important;
+  align-self: auto !important;
+  overflow: visible !important;
+  color: #17171c !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.08 !important;
+  text-align: center !important;
+  text-overflow: clip !important;
+  white-space: normal !important;
+}
+
+.highfive-gesture-tabs button small {
+  min-width: 0 !important;
+  align-self: auto !important;
+  margin-top: 0 !important;
+  overflow: visible !important;
+  color: #77747c !important;
+  font-size: 13px !important;
+  font-style: italic !important;
+  font-weight: 550 !important;
+  line-height: 1.15 !important;
+  text-align: center !important;
+  text-overflow: clip !important;
+  white-space: normal !important;
+}
+
+.highfive-gesture-tabs button:hover:not(:disabled) {
+  box-shadow: 0 7px 15px rgba(71, 67, 57, 0.09) !important;
+}
+
+.highfive-gesture-tabs button:nth-child(1):hover:not(:disabled) { transform: translateY(-3px) rotate(-0.8deg) !important; }
+.highfive-gesture-tabs button:nth-child(2):hover:not(:disabled) { transform: translateY(-3px) rotate(0.5deg) !important; }
+.highfive-gesture-tabs button:nth-child(3):hover:not(:disabled) { transform: translateY(-3px) rotate(-0.4deg) !important; }
+.highfive-gesture-tabs button:nth-child(4):hover:not(:disabled) { transform: translateY(-3px) rotate(0.7deg) !important; }
+
+.highfive-gesture-tabs button.is-selected {
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: 0 12px 22px rgba(71, 67, 57, 0.14) !important;
+  filter: none !important;
+}
+
+.highfive-gesture-tabs button:nth-child(1).is-selected { transform: translateY(-5px) scale(1.02) rotate(-0.8deg) !important; }
+.highfive-gesture-tabs button:nth-child(2).is-selected { transform: translateY(-5px) scale(1.02) rotate(0.5deg) !important; }
+.highfive-gesture-tabs button:nth-child(3).is-selected { transform: translateY(-5px) scale(1.02) rotate(-0.4deg) !important; }
+.highfive-gesture-tabs button:nth-child(4).is-selected { transform: translateY(-5px) scale(1.02) rotate(0.7deg) !important; }
+
+.highfive-capture-copy { margin: 38px 3px 34px !important; }
+.highfive-capture-copy > div { display: block !important; }
+.highfive-capture-copy strong {
+  display: inline-block !important;
+  padding: 0 !important;
+  background-image: none !important;
+  color: #4f4d54 !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+}
+.highfive-capture-copy p {
+  margin: 8px 0 0 3px !important;
+  color: var(--planner-muted) !important;
+  font-size: 16px !important;
+  line-height: 1.4 !important;
+}
+.highfive-capture-copy > div > span {
+  display: none !important;
+}
+
+.highfive-capture-stage > .highfive-lead {
+  color: #77747b !important;
+  font-size: 18px !important;
+  font-weight: 400 !important;
+}
+
+.highfive-back {
+  margin: -8px 0 30px !important;
+  padding: 10px 3px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #6d625a !important;
+  font-family: var(--font-afacad), "Afacad", sans-serif !important;
+  font-size: 20px !important;
+  font-weight: 650 !important;
+  line-height: 1.2 !important;
+  transform: none !important;
+}
+
+.highfive-camera {
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 14px !important;
+  background: transparent !important;
+  box-shadow: 0 16px 38px rgba(55, 49, 65, 0.14) !important;
+}
+
+.highfive-camera::after {
+  display: none !important;
+}
+
+.highfive-camera video,
+.highfive-camera canvas {
+  background: transparent !important;
+}
+
+.highfive-captured-overlay {
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+
+.highfive-camera-cover {
+  background: rgba(250, 247, 252, 0.9) !important;
+  color: var(--planner-ink) !important;
+}
+
+.highfive-camera-cover .highfive-spinner {
+  border-color: rgba(41, 39, 46, 0.18) !important;
+  border-top-color: var(--planner-coral) !important;
+}
+
+.highfive-camera-error p {
+  color: var(--planner-muted) !important;
+}
+
+.highfive-form-stage {
+  width: min(700px, calc(100% - 52px)) !important;
+  margin: 32px auto !important;
+  padding: 62px 58px 66px !important;
+  border: 1px solid rgba(75, 77, 65, 0.18) !important;
+  border-radius: 4px !important;
+  background-color: #fffdf9 !important;
+  background-image:
+    linear-gradient(90deg, transparent 0, transparent 45px, rgba(210, 124, 99, 0.24) 45px, rgba(210, 124, 99, 0.24) 46px, transparent 46px),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgba(108, 116, 99, 0.15) 31px, rgba(108, 116, 99, 0.15) 32px) !important;
+  box-shadow: 7px 9px 0 rgba(65, 67, 55, 0.09) !important;
+}
+
+.highfive-form-stage::after {
+  display: none !important;
+}
+
+.highfive-form-stage h1 {
+  color: var(--planner-ink) !important;
+  font-size: clamp(46px, 7vw, 60px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.05em !important;
+}
+
+.highfive-form-section-title {
+  margin: 6px 0 30px !important;
+  color: var(--planner-ink) !important;
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.highfive-field > span,
+.highfive-emoji-field legend {
+  color: #5f6058 !important;
+  font-size: 14px !important;
+  font-style: italic !important;
+  font-weight: 600 !important;
+}
+
+.highfive-field input,
+.highfive-field textarea {
+  color: var(--planner-ink) !important;
+  font-size: 18px !important;
+  font-weight: 500 !important;
+}
+
+.highfive-voice {
+  border: 1px solid rgba(73, 78, 67, 0.16) !important;
+  border-radius: 6px !important;
+  background-color: #e8ecfb !important;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 29px,
+    rgba(89, 98, 83, 0.11) 29px,
+    rgba(89, 98, 83, 0.11) 30px
+  ) !important;
+  box-shadow: 3px 4px 0 rgba(65, 67, 55, 0.08) !important;
+}
+
+.highfive-voice.is-recording { background-color: #f7dce5 !important; }
+.highfive-voice.has-recording { background-color: #ddf0e9 !important; }
+.highfive-voice-heading strong { font-weight: 700 !important; }
+.highfive-voice-heading small { font-size: 13px !important; }
+
+.highfive-emoji-field {
+  padding: 18px !important;
+  border: 1px solid rgba(75, 77, 65, 0.15) !important;
+  border-radius: 6px !important;
+  background: #e8e1f2 !important;
+  box-shadow: 3px 4px 0 rgba(65, 67, 55, 0.08) !important;
+}
+
+.highfive-emoji-field legend {
+  float: left !important;
+  width: 100% !important;
+  margin: 0 0 12px !important;
+  padding: 0 !important;
+}
+
+.highfive-emoji-options {
+  clear: both !important;
+}
+
+.highfive-emoji-options button {
+  border-radius: 6px !important;
+  background: rgba(255, 254, 246, 0.66) !important;
+}
+
+.highfive-emoji-options button.is-selected {
+  background: #f3e6a2 !important;
+}
+
+.highfive-primary,
+.highfive-secondary {
+  border-radius: 7px !important;
+  background: #30312c !important;
+  box-shadow: 3px 4px 0 rgba(65, 67, 55, 0.13) !important;
+  font-weight: 700 !important;
+}
+
+.highfive-record-button {
+  width: auto !important;
+  min-height: 38px !important;
+  padding: 0 16px !important;
+  border-radius: 6px !important;
+  font-size: 12px !important;
+}
+
+.highfive-record-button span {
+  background: #f3e6a2 !important;
+  box-shadow: 0 0 0 4px rgba(243, 230, 162, 0.24) !important;
+}
+
+.highfive-primary {
+  width: auto !important;
+  min-width: 148px !important;
+  min-height: 43px !important;
+  margin-left: auto !important;
+  padding: 0 20px !important;
+  border-color: #202024 !important;
+  background: #f3e6a2 !important;
+  color: #202024 !important;
+  font-size: 14px !important;
+}
+
+.highfive-primary .highfive-button-spinner {
+  border-color: rgba(32, 32, 36, 0.22) !important;
+  border-top-color: #202024 !important;
+}
+
+.highfive-sent-check {
+  background: #f3e6a2 !important;
+}
+
+.highfive-form-hint,
+.highfive-prototype-note {
+  color: var(--planner-muted) !important;
+  font-size: 13px !important;
+  font-style: italic !important;
+}
+
+@media (max-width: 700px) {
+  .highfive-shell { padding: 8px 5px 14px !important; }
+  .highfive-card { border-radius: 7px !important; }
+  .highfive-stage { width: calc(100% - 16px) !important; padding-top: 40px !important; }
+  .highfive-stage h1 { font-size: 45px !important; }
+  .highfive-lead { font-size: 18px !important; }
+  .highfive-back { font-size: 18px !important; }
+  .highfive-gesture-tabs {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+    margin: 25px 0 27px !important;
+  }
+  .highfive-gesture-tabs button {
+    height: 112px !important;
+    min-height: 112px !important;
+    grid-template: auto auto auto / 1fr !important;
+    justify-items: center !important;
+    padding: 15px 3px 10px !important;
+  }
+  .highfive-gesture-tabs button > span {
+    width: auto !important;
+    height: auto !important;
+    grid-row: auto !important;
+    font-size: 34px !important;
+  }
+  .highfive-gesture-tabs button::after {
+    top: -8px !important;
+    width: 34px !important;
+    height: 14px !important;
+  }
+  .highfive-gesture-tabs button strong {
+    width: 100% !important;
+    align-self: auto !important;
+    margin-top: 6px !important;
+    font-size: 12px !important;
+    line-height: 1.05 !important;
+    text-align: center !important;
+  }
+  .highfive-gesture-tabs button small {
+    width: 100% !important;
+    margin-top: 3px !important;
+    color: #34333a !important;
+    font-size: 10px !important;
+    line-height: 1.05 !important;
+    text-align: center !important;
+  }
+  .highfive-form-stage {
+    width: calc(100% - 10px) !important;
+    margin: 8px auto !important;
+    padding: 48px 20px 48px !important;
+    background-image:
+      linear-gradient(90deg, transparent 0, transparent 17px, rgba(210, 124, 99, 0.2) 17px, rgba(210, 124, 99, 0.2) 18px, transparent 18px),
+      repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgba(108, 116, 99, 0.14) 31px, rgba(108, 116, 99, 0.14) 32px) !important;
+  }
+  .highfive-form-stage::after { top: 23px !important; right: 18px !important; font-size: 9px !important; }
+}

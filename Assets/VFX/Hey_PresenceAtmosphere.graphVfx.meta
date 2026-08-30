@@ -1,0 +1,43 @@
+- !<AssetImportMetadata/58bd7ecb-0542-4bda-b53d-3654c7978b19>
+  ImportedAssetIds:
+    VFXGraph: !<reference> df74f8f9-5101-4730-9507-db71db1b9f81
+  ImporterName: VFXAssetImporter
+  PrimaryAsset: !<reference> df74f8f9-5101-4730-9507-db71db1b9f81
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    VFXGraph: !<own> c69eaa7e-93f8-4a0e-af0f-d4da6e74aea2
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<VFXAssetData/c69eaa7e-93f8-4a0e-af0f-d4da6e74aea2>
+  SystemPassProperties:
+    0: !<VFXSystemPassProperties>
+      PassPropertiesMap:
+        feedback_0: !<VFXPassProperties>
+          PropertyMap:
+            {}
+          Defines:
+            []
+          Mesh: !<reference> 00000000-0000-0000-0000-000000000000
+        render_0_0: !<VFXPassProperties>
+          PropertyMap:
+            {}
+          Defines:
+            []
+          Mesh: !<reference> 00000000-0000-0000-0000-000000000000
+        simulate_0: !<VFXPassProperties>
+          PropertyMap:
+            particleColorA:
+              typeIdx: 5
+              value: {x: 0.450000, y: 0.450000, z: 0.450000, w: 0.450000}
+            particleColorB:
+              typeIdx: 5
+              value: {x: 0.660000, y: 0.660000, z: 0.660000, w: 0.660000}
+          Defines:
+            []
+          Mesh: !<reference> 00000000-0000-0000-0000-000000000000

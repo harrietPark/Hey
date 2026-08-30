@@ -1,0 +1,924 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #202020;
+  --muted: #716e68;
+  --paper: #f6f3e9;
+  --pink: #f27b91;
+  --pink-soft: #f8d3d7;
+  --blue: #2f69b0;
+  --blue-soft: #dfeaf5;
+  --mint: #c8dfcd;
+  --lavender: #d9d0eb;
+  --yellow: #f3c844;
+  --line: #cbc7bc;
+}
+
+* { box-sizing: border-box; }
+
+html { min-height: 100%; background: var(--paper); }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(rgba(55, 52, 45, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(55, 52, 45, 0.045) 1px, transparent 1px),
+    radial-gradient(circle at 8% 18%, rgba(248, 211, 215, 0.62), transparent 21rem),
+    radial-gradient(circle at 92% 75%, rgba(217, 208, 235, 0.45), transparent 24rem);
+  background-size: 24px 24px, 24px 24px, auto, auto;
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, textarea { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+
+.highfive-shell {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding: 24px 24px 20px;
+}
+
+.highfive-shell::before,
+.highfive-shell::after {
+  position: fixed;
+  z-index: 0;
+  color: var(--ink);
+  font-family: "Comic Sans MS", cursive;
+  pointer-events: none;
+}
+
+.highfive-shell::before { top: 92px; left: 5vw; color: var(--blue); content: "✦"; font-size: 28px; transform: rotate(-12deg); }
+.highfive-shell::after { right: 5vw; bottom: 92px; color: #5a8065; content: "☺"; font-size: 39px; transform: rotate(8deg); }
+
+.highfive-orb {
+  position: fixed;
+  z-index: 0;
+  border: 1.5px dashed;
+  border-radius: 48% 52% 42% 58%;
+  background: transparent;
+  pointer-events: none;
+}
+
+.highfive-orb-one {
+  top: -115px;
+  right: -70px;
+  width: 330px;
+  height: 220px;
+  border-color: rgba(32, 32, 32, 0.25);
+  transform: rotate(24deg);
+}
+
+.highfive-orb-two {
+  bottom: -120px;
+  left: -90px;
+  width: 360px;
+  height: 250px;
+  border-color: rgba(32, 32, 32, 0.22);
+  transform: rotate(-20deg);
+}
+
+.highfive-brand {
+  z-index: 1;
+  display: flex;
+  width: min(860px, 100%);
+  align-items: center;
+  gap: 12px;
+  padding: 0 5px 18px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.highfive-mark {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  position: relative;
+  border: 1.5px solid var(--ink);
+  border-radius: 48% 52% 44% 56%;
+  background: var(--yellow);
+  box-shadow: 0 5px 14px rgba(71, 57, 17, 0.16);
+  font-size: 22px;
+  font-weight: 950;
+  transform: rotate(-6deg);
+}
+
+.highfive-mark::before,
+.highfive-mark::after { position: absolute; top: 10px; width: 3px; height: 4px; border-radius: 50%; background: var(--ink); content: ""; }
+.highfive-mark::before { left: 10px; }
+.highfive-mark::after { right: 10px; }
+.highfive-brand-copy { display: flex; flex-direction: column; }
+.highfive-brand-copy strong { font-size: 19px; font-weight: 950; letter-spacing: -0.055em; line-height: 1; }
+.highfive-brand-copy small { margin-top: 3px; color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: 0; }
+
+.highfive-card {
+  z-index: 1;
+  width: min(860px, 100%);
+  min-height: 650px;
+  border: 1px solid rgba(69, 65, 57, 0.18);
+  border-radius: 36px;
+  background: rgba(255, 253, 247, 0.9);
+  box-shadow: 0 24px 70px rgba(62, 55, 40, 0.13), 0 2px 6px rgba(62, 55, 40, 0.06);
+  backdrop-filter: blur(14px);
+}
+
+.highfive-stage {
+  position: relative;
+  width: min(730px, calc(100% - 56px));
+  margin: 0 auto;
+  padding: 48px 0 58px;
+  animation: highfive-enter 360ms cubic-bezier(0.2, 0.76, 0.25, 1) both;
+}
+
+@keyframes highfive-enter {
+  from { opacity: 0; transform: translateY(9px) rotate(-0.2deg); }
+  to { opacity: 1; transform: translateY(0) rotate(0); }
+}
+
+.highfive-stage h1 {
+  margin: 6px 0 9px;
+  font-family: "Arial Rounded MT Bold", Inter, ui-sans-serif, sans-serif;
+  font-size: clamp(42px, 7vw, 62px);
+  font-weight: 900;
+  letter-spacing: -0.07em;
+  line-height: 0.98;
+}
+
+.highfive-eyebrow {
+  display: inline-block;
+  margin: 0;
+  padding: 4px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: #f2df98;
+  font-family: "Comic Sans MS", cursive;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  transform: rotate(-1.5deg);
+}
+
+.highfive-lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.48;
+  letter-spacing: -0.02em;
+}
+
+.highfive-gesture-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 34px 0 30px;
+}
+
+.highfive-gesture-tabs button {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 105px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 14px 14px 13px;
+  overflow: hidden;
+  border: 1px solid rgba(45, 43, 38, 0.15);
+  border-radius: 24px;
+  background: var(--blue-soft);
+  box-shadow: 0 10px 24px rgba(53, 49, 40, 0.09);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+.highfive-gesture-tabs button::after { position: absolute; right: -10px; bottom: -14px; width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,.42); content: ""; }
+.highfive-gesture-tabs button:nth-child(1) { background: #dbe7ef; transform: rotate(-0.8deg); }
+.highfive-gesture-tabs button:nth-child(2) { background: #d9e7d4; transform: rotate(0.6deg); }
+.highfive-gesture-tabs button:nth-child(3) { background: #f3d5d9; transform: rotate(-0.4deg); }
+.highfive-gesture-tabs button:nth-child(4) { background: #ddd6eb; transform: rotate(0.7deg); }
+.highfive-gesture-tabs button:hover:not(:disabled) { transform: translateY(-3px) rotate(0); box-shadow: 0 14px 28px rgba(53, 49, 40, 0.13); }
+.highfive-gesture-tabs button:active:not(:disabled) { transform: translateY(0); box-shadow: 0 5px 12px rgba(53, 49, 40, 0.09); }
+.highfive-gesture-tabs button.is-selected { outline: 3px solid #fffdf7; box-shadow: 0 0 0 2px var(--ink), 0 15px 28px rgba(53, 49, 40, 0.14); transform: translateY(-4px) rotate(-0.5deg); }
+.highfive-gesture-tabs button:disabled { cursor: default; }
+.highfive-gesture-tabs button span { font-size: 35px; filter: drop-shadow(1px 2px 0 rgba(255, 255, 255, 0.7)); }
+.highfive-gesture-tabs button strong { overflow: hidden; width: 100%; font-size: 13px; font-weight: 900; letter-spacing: -0.025em; text-overflow: ellipsis; white-space: nowrap; }
+
+.highfive-capture-copy { margin: 0 3px 14px; }
+.highfive-capture-copy > div { display: flex; align-items: center; gap: 12px; }
+.highfive-capture-copy > div > span { display: grid; width: 44px; height: 44px; flex: 0 0 auto; place-items: center; border: 1px dashed #969189; border-radius: 50%; background: #fff6cc; font-size: 25px; transform: rotate(-5deg); }
+.highfive-capture-copy strong { display: block; margin-bottom: 2px; font-size: 16px; font-weight: 900; letter-spacing: -0.025em; }
+.highfive-capture-copy p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.35; }
+
+.highfive-camera {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(32,32,32,.28);
+  border-radius: 28px;
+  background: #26242c;
+  box-shadow: 0 16px 34px rgba(36, 32, 27, 0.18);
+  isolation: isolate;
+  transform: rotate(0.2deg);
+}
+
+.highfive-camera::after {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  content: "";
+  pointer-events: none;
+}
+
+.highfive-camera video,
+.highfive-camera canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.highfive-camera video { transform: scaleX(-1); }
+.highfive-camera canvas { z-index: 2; }
+
+.highfive-gesture-guide {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  display: grid;
+  width: 38%;
+  aspect-ratio: 0.84;
+  place-items: center;
+  border: 3px dashed rgba(255, 255, 255, 0.72);
+  border-radius: 46% 54% 43% 57%;
+  box-shadow: 0 0 0 9px rgba(255, 255, 255, 0.06);
+  transform: translate(-50%, -50%) rotate(-2deg);
+  transition: width 180ms ease, aspect-ratio 180ms ease, border-radius 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.highfive-gesture-guide span { opacity: 0.25; filter: grayscale(1) brightness(3); font-size: clamp(65px, 13vw, 112px); }
+.highfive-guide-finger-heart { width: 29%; aspect-ratio: 1; border-radius: 50% 46% 52% 43%; transform: translate(-50%, -50%) rotate(5deg); }
+.highfive-guide-victory { width: 31%; aspect-ratio: 0.7; border-radius: 43% 55% 47% 58%; transform: translate(-50%, -50%) rotate(-4deg); }
+.highfive-guide-thumbs-up { width: 31%; aspect-ratio: 0.78; border-radius: 54% 43% 50% 44%; transform: translate(-50%, -50%) rotate(4deg); }
+.highfive-camera-ready .highfive-gesture-guide { border-color: var(--yellow); box-shadow: 0 0 0 9px rgba(255, 217, 93, 0.13), 0 0 34px rgba(255, 208, 58, 0.72); }
+
+.highfive-camera-cover,
+.highfive-captured-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  background: rgba(37, 35, 43, 0.74);
+  color: white;
+  text-align: center;
+  backdrop-filter: blur(7px);
+}
+
+.highfive-camera-cover strong { font-size: 16px; }
+.highfive-spinner,
+.highfive-button-spinner { display: inline-block; width: 24px; height: 24px; border: 3px solid rgba(255, 255, 255, 0.28); border-top-color: white; border-radius: 50%; animation: highfive-spin 750ms linear infinite; }
+@keyframes highfive-spin { to { transform: rotate(360deg); } }
+.highfive-camera-error { padding: 30px; }
+.highfive-camera-error p { max-width: 390px; margin: -3px 0 4px; color: rgba(255, 255, 255, 0.75); font-size: 14px; line-height: 1.4; }
+.highfive-camera-error button { padding: 10px 18px; border: 0; border-radius: 999px; background: var(--yellow); box-shadow: 0 6px 15px rgba(0,0,0,.2); color: var(--ink); cursor: pointer; font-weight: 800; }
+.highfive-error-icon { display: grid; width: 42px; height: 42px; place-items: center; border: 2px solid white; border-radius: 50%; background: var(--pink); font-weight: 900; }
+.highfive-captured-overlay { background: rgba(47, 38, 50, 0.48); animation: highfive-capture-flash 480ms ease-out both; }
+.highfive-captured-overlay span { display: grid; width: 82px; height: 82px; place-items: center; border: 1px solid var(--ink); border-radius: 45% 55% 49% 51%; background: var(--yellow); box-shadow: 0 12px 28px rgba(0,0,0,.22); font-size: 45px; transform: rotate(-5deg); }
+.highfive-captured-overlay strong { padding: 7px 13px; border: 1.5px solid var(--line); border-radius: 999px; background: white; color: var(--ink); font-size: 16px; }
+@keyframes highfive-capture-flash { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: scale(1); } }
+
+.highfive-live-feedback { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px; margin-top: 18px; padding: 0 7px; color: var(--muted); font-size: 14px; }
+.highfive-feedback-dot { width: 11px; height: 11px; border: 1.5px solid var(--line); border-radius: 50%; background: #c8c5cc; }
+.highfive-live-feedback.is-adjust .highfive-feedback-dot { background: var(--pink); }
+.highfive-live-feedback.is-ready { color: #725900; }
+.highfive-live-feedback.is-ready .highfive-feedback-dot { background: var(--yellow); box-shadow: 0 0 0 5px rgba(255, 217, 93, 0.22); }
+.highfive-hold-track { grid-column: 1 / -1; overflow: hidden; height: 7px; margin-top: 3px; border: 1px solid var(--line); border-radius: 999px; background: white; }
+.highfive-hold-track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--yellow), var(--pink)); transition: width 90ms linear; }
+
+.highfive-form-stage,
+.highfive-sent-stage { width: min(610px, calc(100% - 56px)); padding-top: 43px; }
+.highfive-form-stage h1,
+.highfive-sent-stage h1 { font-size: clamp(39px, 6vw, 53px); }
+.highfive-back { margin: -16px 0 26px; padding: 7px 11px; border: 1px dashed #918d85; border-radius: 999px; background: #fffdf8; color: var(--ink); cursor: pointer; font-size: 13px; font-weight: 750; transform: rotate(-1deg); }
+.highfive-back:disabled { cursor: default; opacity: 0.45; }
+.highfive-success-pill { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 28px 10px; padding: 7px 13px 7px 8px; border: 1px solid rgba(32,32,32,.2); border-radius: 999px; background: var(--mint); box-shadow: 0 8px 18px rgba(41,63,46,.12); font-size: 13px; font-weight: 850; transform: rotate(1.2deg); }
+.highfive-success-pill span { display: grid; width: 26px; height: 26px; place-items: center; border-radius: 50%; background: white; font-size: 16px; }
+
+.highfive-field { position: relative; display: block; margin-top: 24px; }
+.highfive-field > span,
+.highfive-emoji-field legend { display: block; margin: 0 0 8px 3px; font-size: 12px; font-weight: 800; letter-spacing: .01em; }
+.highfive-field > span em { margin-left: 4px; color: #99958d; font-size: 10px; font-style: normal; font-weight: 600; }
+.highfive-field input,
+.highfive-field textarea { width: 100%; border: 1px solid rgba(32,32,32,.18); border-radius: 18px; outline: none; background: rgba(255,255,255,.88); box-shadow: 0 7px 18px rgba(55,50,41,.06); color: var(--ink); font-size: 16px; transition: box-shadow 150ms ease, transform 150ms ease, border-color 150ms ease; }
+.highfive-field input { height: 54px; padding: 0 16px; }
+.highfive-field textarea { min-height: 116px; padding: 15px 16px 28px; line-height: 1.42; resize: vertical; }
+.highfive-field input:focus,
+.highfive-field textarea:focus { border-color: rgba(32,32,32,.55); box-shadow: 0 9px 22px rgba(75,65,52,.11), 0 0 0 3px rgba(242,123,145,.14); transform: translateY(-1px); }
+.highfive-field input:disabled,
+.highfive-field textarea:disabled { opacity: 0.68; }
+.highfive-field > small { position: absolute; right: 13px; bottom: 9px; color: #8d8992; font-size: 11px; }
+.highfive-voice { position: relative; margin-top: 24px; padding: 18px; border: 1px solid rgba(32,32,32,.16); border-radius: 22px; background: #f2e4b6; box-shadow: 0 10px 23px rgba(62,55,40,.08); transform: rotate(-.25deg); }
+.highfive-voice::after { position: absolute; top: -7px; right: 28px; width: 48px; height: 16px; background: rgba(255,255,255,.55); content: ""; transform: rotate(3deg); }
+.highfive-voice.is-recording { background: #f3d3d6; }
+.highfive-voice.has-recording { background: #dce9df; }
+.highfive-voice-heading { display: flex; align-items: center; gap: 11px; }
+.highfive-voice-heading > span { display: grid; width: 39px; height: 39px; place-items: center; border-radius: 50%; background: rgba(255,255,255,.78); font-size: 20px; }
+.highfive-voice-heading div { display: flex; flex-direction: column; }
+.highfive-voice-heading strong { font-size: 14px; font-weight: 850; }
+.highfive-voice-heading small { margin-top: 2px; color: var(--muted); font-size: 10px; }
+.highfive-record-button { display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: center; gap: 8px; margin-top: 15px; border: 0; border-radius: 999px; background: var(--ink); color: white; cursor: pointer; font-size: 13px; font-weight: 750; }
+.highfive-record-button span { width: 9px; height: 9px; border-radius: 50%; background: #ff6262; box-shadow: 0 0 0 4px rgba(255,98,98,.16); }
+.highfive-recording-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 12px; margin-top: 15px; }
+.highfive-recording-row time { min-width: 34px; font-size: 12px; font-weight: 800; }
+.highfive-recording-row button,
+.highfive-voice-ready button { padding: 8px 12px; border: 1px solid rgba(32,32,32,.25); border-radius: 999px; background: rgba(255,255,255,.76); color: var(--ink); cursor: pointer; font-size: 11px; font-weight: 750; }
+.highfive-wave { display: flex; height: 34px; align-items: center; gap: 3px; }
+.highfive-wave i { width: 3px; height: 34%; border-radius: 999px; background: var(--ink); animation: highfive-wave 720ms ease-in-out infinite alternate; }
+.highfive-wave i:nth-child(3n) { height: 78%; animation-delay: -180ms; }
+.highfive-wave i:nth-child(4n) { height: 52%; animation-delay: -360ms; }
+.highfive-wave i:nth-child(5n) { height: 95%; animation-delay: -520ms; }
+@keyframes highfive-wave { to { transform: scaleY(.35); opacity: .45; } }
+.highfive-voice-ready { margin-top: 14px; }
+.highfive-voice-ready audio { width: 100%; height: 40px; }
+.highfive-voice-ready > div { display: flex; justify-content: flex-end; gap: 7px; margin-top: 8px; }
+.highfive-voice-error { margin: 10px 2px 0; color: #a52d3b; font-size: 11px; line-height: 1.4; }
+
+.highfive-emoji-field { margin: 25px 0 30px; padding: 0; border: 0; }
+.highfive-emoji-options { display: grid; grid-template-columns: repeat(9, 1fr); gap: 8px; }
+.highfive-emoji-options button { display: grid; width: 100%; aspect-ratio: 1; place-items: center; border: 1px solid rgba(32,32,32,.14); border-radius: 14px; background: rgba(255,255,255,.8); box-shadow: 0 5px 13px rgba(58,51,41,.07); cursor: pointer; font-size: 22px; transition: transform 150ms ease, background 150ms ease, box-shadow 150ms ease; }
+.highfive-emoji-options button:hover { transform: translateY(-2px) rotate(-3deg); }
+.highfive-emoji-options button.is-selected { outline: 2px solid var(--ink); background: var(--yellow); box-shadow: 0 7px 16px rgba(58,51,41,.13); transform: translateY(-2px) rotate(-3deg); }
+
+.highfive-primary,
+.highfive-secondary { display: flex; width: 100%; min-height: 55px; align-items: center; justify-content: center; gap: 10px; border: 1px solid var(--ink); border-radius: 999px; cursor: pointer; font-size: 15px; font-weight: 850; letter-spacing: -0.015em; transition: transform 150ms ease, box-shadow 150ms ease, opacity 150ms ease; }
+.highfive-primary { background: var(--ink); box-shadow: 0 10px 24px rgba(32,32,32,.2); color: white; }
+.highfive-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(32,32,32,.25); }
+.highfive-primary:active:not(:disabled),
+.highfive-secondary:active { transform: scale(.985); }
+.highfive-primary:disabled { cursor: default; opacity: 0.35; box-shadow: none; }
+.highfive-button-spinner { width: 18px; height: 18px; border-color: rgba(255,255,255,.25); border-top-color: white; }
+.highfive-form-hint { margin: 11px 0 0; color: #a35664; font-size: 11px; text-align: center; }
+.highfive-prototype-note { margin: 14px 0 0; color: #8d8992; font-size: 11px; text-align: center; }
+
+.highfive-sent-stage { display: flex; min-height: 625px; flex-direction: column; align-items: center; justify-content: center; padding-top: 64px; text-align: center; }
+.highfive-sent-check { display: grid; width: 94px; height: 94px; place-items: center; margin-bottom: 27px; border: 1px solid rgba(32,32,32,.3); border-radius: 43% 57% 51% 49%; background: var(--yellow); box-shadow: 0 17px 32px rgba(63,52,19,.18); font-size: 44px; font-weight: 900; animation: highfive-pop 500ms cubic-bezier(0.12, 0.9, 0.27, 1.35) both; transform: rotate(-5deg); }
+@keyframes highfive-pop { from { opacity: 0; transform: scale(0.45) rotate(-12deg); } to { opacity: 1; transform: scale(1) rotate(-5deg); } }
+.highfive-sent-stage .highfive-lead { margin-top: 4px; }
+.highfive-sent-summary { display: flex; width: 100%; align-items: center; gap: 15px; margin: 32px 0 9px; padding: 17px 20px; border: 1px solid rgba(32,32,32,.16); border-radius: 22px; background: var(--blue-soft); box-shadow: 0 11px 24px rgba(49,61,74,.1); text-align: left; transform: rotate(0.4deg); }
+.highfive-sent-summary > span { font-size: 34px; }
+.highfive-sent-summary > div { min-width: 0; flex: 1; }
+.highfive-sent-summary audio { width: 100%; height: 36px; margin-top: 9px; }
+.highfive-sent-summary p { overflow: hidden; margin: 0; font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
+.highfive-sent-summary p strong { margin-left: 5px; }
+.highfive-secondary { margin-top: 27px; background: var(--mint); box-shadow: 0 9px 20px rgba(41,63,46,.12); color: var(--ink); }
+.highfive-sent-burst { position: absolute; top: 65px; left: 50%; width: 250px; height: 130px; transform: translateX(-50%); pointer-events: none; }
+.highfive-sent-burst i { position: absolute; font-style: normal; animation: highfive-burst 760ms ease-out both; }
+.highfive-sent-burst i:nth-child(1) { top: 6px; left: 16px; color: var(--pink); font-size: 26px; }
+.highfive-sent-burst i:nth-child(2) { top: -10px; right: 24px; font-size: 27px; animation-delay: 60ms; }
+.highfive-sent-burst i:nth-child(3) { top: 78px; right: 0; font-size: 22px; animation-delay: 100ms; }
+.highfive-sent-burst i:nth-child(4) { top: 68px; left: 0; font-size: 28px; animation-delay: 130ms; }
+@keyframes highfive-burst { from { opacity: 0; transform: translateY(22px) scale(0.3) rotate(-10deg); } 55% { opacity: 1; } to { opacity: 0.78; transform: translateY(0) scale(1) rotate(8deg); } }
+
+.highfive-shell footer { z-index: 1; margin-top: 24px; padding: 4px 9px; color: #716d77; font-size: 10px; transform: rotate(-1deg); }
+.highfive-shell footer strong { color: var(--ink); font-size: 12px; }
+
+@media (max-width: 700px) {
+  .highfive-shell { padding: 16px 11px 18px; }
+  .highfive-brand { padding: 0 6px 14px; }
+  .highfive-card { min-height: calc(100vh - 90px); border-radius: 28px; box-shadow: 0 16px 38px rgba(62,55,40,.13); }
+  .highfive-stage,
+  .highfive-form-stage,
+  .highfive-sent-stage { width: calc(100% - 32px); padding: 37px 0 43px; }
+  .highfive-stage h1 { font-size: 43px; }
+  .highfive-gesture-tabs { grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 27px 0 28px; }
+  .highfive-gesture-tabs button { min-height: 88px; padding: 11px 12px; }
+  .highfive-gesture-tabs button span { font-size: 29px; }
+  .highfive-capture-copy > div { align-items: flex-start; }
+  .highfive-camera { aspect-ratio: 4 / 5; box-shadow: 0 13px 28px rgba(36,32,27,.17); }
+  .highfive-gesture-guide { width: 60%; }
+  .highfive-guide-finger-heart { width: 47%; }
+  .highfive-guide-victory,
+  .highfive-guide-thumbs-up { width: 49%; }
+  .highfive-emoji-options { grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .highfive-emoji-options button { font-size: 20px; }
+  .highfive-recording-row { grid-template-columns: 1fr auto; }
+  .highfive-recording-row button { grid-column: 1 / -1; }
+  .highfive-shell::before { left: 0; opacity: 0.55; }
+  .highfive-shell::after { right: 0; opacity: 0.55; }
+}
+
+/* Hey voice notes and returned signals. */
+.highfive-voice-heading { justify-content: space-between; }
+.highfive-voice-heading > span { display: block; width: auto; height: auto; border-radius: 0; background: transparent; font-size: 12px; font-weight: 700; }
+.highfive-voice-heading > span em { color: var(--muted); font-size: 10px; font-style: normal; font-weight: 600; }
+.highfive-voice-heading time { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; font-weight: 750; }
+.highfive-voice > small { display: block; margin-top: 10px; color: var(--muted); font-size: 10px; }
+.highfive-voice.is-ready { background-color: #dfe9d9; }
+.highfive-voice-record { display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; cursor: pointer; font-weight: 750; }
+.highfive-voice-live,
+.highfive-voice-retry { display: flex; align-items: center; gap: 9px; margin-top: 14px; }
+.highfive-voice-live > i { width: 10px; height: 10px; border-radius: 50%; background: #e85d69; box-shadow: 0 0 0 5px rgba(232,93,105,.15); animation: hey-voice-pulse 900ms ease-in-out infinite; }
+.highfive-voice-live strong { flex: 1; font-size: 13px; }
+.highfive-voice-live button,
+.highfive-voice-retry button,
+.highfive-voice-ready > button { padding: 8px 11px; border: 0; border-radius: 999px; background: rgba(255,255,255,.72); color: var(--ink); cursor: pointer; font-size: 11px; font-weight: 750; }
+.highfive-voice-processing { display: flex; align-items: center; gap: 9px; margin: 14px 0 0; color: var(--muted); font-size: 12px; }
+.highfive-voice-ready { display: flex; align-items: center; gap: 9px; }
+.highfive-voice-ready audio { flex: 1; min-width: 0; }
+.highfive-voice-retry { flex-wrap: wrap; }
+.highfive-voice-retry p { flex-basis: 100%; margin: 0; color: #963b48; font-size: 11px; }
+@keyframes hey-voice-pulse { 50% { transform: scale(.78); opacity: .65; } }
+
+.hey-relay.is-reply { margin-left: clamp(14px, 5vw, 58px); background: linear-gradient(145deg, rgba(255,255,255,.7), rgba(232,223,255,.58)); }
+.hey-relay.is-reply .hey-relay-status i { background: #b68edc; box-shadow: 0 0 0 5px rgba(182,142,220,.12); }
+.hey-voice-player { display: grid; grid-template-columns: 38px 1fr; align-items: center; gap: 10px; margin: 10px 0 9px; padding: 10px 12px; border-radius: 18px; background: rgba(255,255,255,.62); }
+.hey-voice-player > audio { display: none; }
+.hey-voice-player > button { grid-row: 1 / span 2; display: grid; width: 38px; height: 38px; place-items: center; border: 0; border-radius: 50%; background: var(--ink); color: #fff; cursor: pointer; font-size: 13px; }
+.hey-voice-player > span { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.hey-voice-player strong { font-size: 12px; }
+.hey-voice-player small { color: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; }
+.hey-voice-player > i { position: relative; display: block; height: 3px; overflow: hidden; border-radius: 999px; background: rgba(50,45,39,.13); }
+.hey-voice-player > i b { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: #b68edc; transition: width 120ms linear; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Bold, soft Apple-inspired visual system */
+:root {
+  --ink: #080808;
+  --muted: #77777f;
+  --paper: #efeff2;
+  --pink: #ff8fa3;
+  --pink-soft: #ffdce3;
+  --blue: #0a84ff;
+  --blue-soft: #dff2ff;
+  --mint: #d8f3e4;
+  --lavender: #e8dcff;
+  --yellow: #ffe45f;
+  --line: rgba(0, 0, 0, 0.08);
+}
+
+body {
+  background:
+    radial-gradient(circle at 5% 8%, rgba(255, 228, 95, 0.78), transparent 21rem),
+    radial-gradient(circle at 93% 19%, rgba(176, 221, 255, 0.75), transparent 23rem),
+    radial-gradient(circle at 84% 88%, rgba(232, 210, 255, 0.72), transparent 25rem),
+    linear-gradient(145deg, #f8f8fa 0%, #e9e9ee 100%);
+  background-attachment: fixed;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter, sans-serif;
+}
+
+.highfive-shell { padding: 26px 24px 26px; }
+.highfive-shell::before { top: 12%; left: 3vw; color: #ff9f0a; content: "😊"; font-family: inherit; font-size: 44px; filter: drop-shadow(0 10px 16px rgba(0,0,0,.12)); transform: rotate(-10deg); }
+.highfive-shell::after { right: 3vw; bottom: 11%; color: inherit; content: "🌈"; font-family: inherit; font-size: 44px; filter: drop-shadow(0 10px 16px rgba(0,0,0,.12)); transform: rotate(9deg); }
+
+.highfive-orb { border: 0; background: linear-gradient(145deg, rgba(255,255,255,.78), rgba(255,255,255,.18)); filter: blur(1px); }
+.highfive-orb-one { top: -160px; right: -90px; width: 410px; height: 410px; border-radius: 50%; box-shadow: inset 0 0 80px rgba(10,132,255,.18); }
+.highfive-orb-two { bottom: -180px; left: -110px; width: 430px; height: 430px; border-radius: 50%; box-shadow: inset 0 0 90px rgba(191,90,242,.16); }
+
+.highfive-brand { width: min(920px, 100%); gap: 13px; padding: 0 6px 18px; }
+.highfive-mark { width: 44px; height: 44px; border: 0; border-radius: 15px; background: linear-gradient(145deg, #ffe974, #ffc62f); box-shadow: 0 10px 25px rgba(190,135,0,.24), inset 0 1px 0 rgba(255,255,255,.9); font-size: 26px; font-weight: 950; transform: none; }
+.highfive-mark::before,
+.highfive-mark::after { display: none; }
+.highfive-brand-copy strong { font-size: 23px; font-weight: 900; letter-spacing: -.065em; }
+.highfive-brand-copy small { margin-top: 3px; color: #77777f; font-size: 11px; }
+
+.highfive-card { overflow: hidden; width: min(920px, 100%); min-height: 720px; border: 1px solid rgba(255,255,255,.85); border-radius: 46px; background: rgba(255,255,255,.72); box-shadow: 0 35px 100px rgba(31,35,48,.17), 0 3px 10px rgba(31,35,48,.06), inset 0 1px 0 white; backdrop-filter: blur(34px) saturate(145%); -webkit-backdrop-filter: blur(34px) saturate(145%); }
+.highfive-stage { width: min(780px, calc(100% - 64px)); padding: 64px 0 72px; }
+.highfive-stage h1 { max-width: 650px; margin: 10px 0 14px; font-family: inherit; font-size: clamp(50px, 8vw, 76px); font-weight: 900; letter-spacing: -.075em; line-height: .93; }
+.highfive-eyebrow { padding: 7px 12px; border: 0; border-radius: 999px; background: #0a0a0a; color: white; font-family: inherit; font-size: 10px; font-weight: 800; letter-spacing: .08em; transform: none; }
+.highfive-lead { color: #74747c; font-size: 19px; font-weight: 500; letter-spacing: -.025em; }
+
+.highfive-hero-stickers { position: absolute; top: 48px; right: 0; display: flex; align-items: center; gap: 10px; }
+.highfive-hero-stickers span { display: grid; width: 54px; height: 54px; place-items: center; border: 1px solid rgba(255,255,255,.9); border-radius: 19px; background: rgba(255,255,255,.68); box-shadow: 0 12px 25px rgba(34,37,48,.12), inset 0 1px 0 white; font-size: 27px; backdrop-filter: blur(15px); }
+.highfive-hero-stickers span:nth-child(1) { transform: rotate(-8deg) translateY(8px); }
+.highfive-hero-stickers span:nth-child(2) { background: #dff2ff; transform: rotate(5deg) translateY(-5px); }
+.highfive-hero-stickers span:nth-child(3) { width: 43px; height: 43px; background: #fff4b2; transform: rotate(10deg) translateY(12px); }
+
+.highfive-gesture-tabs { grid-template-columns: repeat(2, 1fr); gap: 15px; margin: 42px 0 34px; }
+.highfive-gesture-tabs button { display: grid; min-height: 148px; grid-template-columns: 94px 1fr; grid-template-rows: 1fr 1fr; column-gap: 16px; align-items: center; padding: 19px; border: 0; border-radius: 30px; box-shadow: 0 15px 34px rgba(38,42,54,.11), inset 0 1px 0 rgba(255,255,255,.85); transform: none !important; }
+.highfive-gesture-tabs button::after { top: -28px; right: -24px; bottom: auto; width: 90px; height: 90px; background: rgba(255,255,255,.28); }
+.highfive-gesture-tabs button:nth-child(1) { background: linear-gradient(145deg, #dff5ff, #bcdfff); }
+.highfive-gesture-tabs button:nth-child(2) { background: linear-gradient(145deg, #fff0f3, #ffc8d2); }
+.highfive-gesture-tabs button:nth-child(3) { background: linear-gradient(145deg, #fff8b7, #ffe25e); }
+.highfive-gesture-tabs button:nth-child(4) { background: linear-gradient(145deg, #eee6ff, #d3bcff); }
+.highfive-gesture-tabs button > span { z-index: 1; display: grid; width: 92px; height: 92px; grid-row: 1 / -1; place-items: center; border: 1px solid rgba(255,255,255,.76); border-radius: 28px; background: rgba(255,255,255,.54); box-shadow: inset 0 1px 0 white, 0 10px 22px rgba(36,38,48,.08); font-size: 53px; filter: drop-shadow(0 8px 10px rgba(0,0,0,.11)); }
+.highfive-gesture-tabs button strong { z-index: 1; align-self: end; font-size: 20px; font-weight: 850; letter-spacing: -.045em; }
+.highfive-gesture-tabs button small { z-index: 1; align-self: start; margin-top: 4px; color: rgba(0,0,0,.52); font-size: 12px; font-weight: 650; }
+.highfive-gesture-tabs button:hover:not(:disabled) { box-shadow: 0 21px 42px rgba(38,42,54,.16), inset 0 1px 0 white; transform: translateY(-4px) !important; }
+.highfive-gesture-tabs button:active:not(:disabled) { transform: scale(.985) !important; }
+.highfive-gesture-tabs button.is-selected { outline: 4px solid white; box-shadow: 0 0 0 3px #080808, 0 22px 42px rgba(38,42,54,.18), inset 0 1px 0 white; transform: translateY(-4px) !important; }
+
+.highfive-capture-copy { margin: 0 4px 16px; }
+.highfive-capture-copy > div > span { width: 49px; height: 49px; border: 0; background: rgba(255,255,255,.78); box-shadow: 0 9px 19px rgba(35,38,48,.1); transform: none; }
+.highfive-capture-copy strong { font-size: 17px; }
+.highfive-capture-copy p { margin-top: 2px; font-size: 13px; }
+
+.highfive-camera { border: 5px solid #111; border-radius: 36px; box-shadow: 0 24px 55px rgba(20,22,29,.25); transform: none; }
+.highfive-gesture-guide { border-style: solid; border-width: 3px; }
+.highfive-live-feedback { margin-top: 21px; padding: 0 6px; font-size: 14px; }
+.highfive-hold-track { height: 6px; border: 0; background: rgba(118,118,128,.14); }
+
+.highfive-form-stage,
+.highfive-sent-stage { width: min(650px, calc(100% - 64px)); }
+.highfive-form-stage h1,
+.highfive-sent-stage h1 { font-size: clamp(46px, 7vw, 64px); }
+.highfive-back { margin-bottom: 28px; padding: 9px 14px; border: 0; background: rgba(118,118,128,.1); color: #171719; font-weight: 700; transform: none; }
+.highfive-success-pill { margin-left: 0; padding: 7px 14px 7px 8px; border: 0; background: #dcf5e5; box-shadow: 0 10px 24px rgba(40,90,58,.11); transform: none; }
+.highfive-field > span,
+.highfive-emoji-field legend { margin-left: 1px; font-size: 12px; font-weight: 750; }
+.highfive-field input,
+.highfive-field textarea { border: 1px solid rgba(255,255,255,.9); border-radius: 20px; background: rgba(118,118,128,.08); box-shadow: inset 0 1px 0 rgba(255,255,255,.7); }
+.highfive-field input:focus,
+.highfive-field textarea:focus { border-color: rgba(10,132,255,.42); background: rgba(255,255,255,.82); box-shadow: 0 0 0 4px rgba(10,132,255,.12); }
+
+.highfive-voice { border: 1px solid rgba(255,255,255,.75); border-radius: 30px; background: linear-gradient(145deg, #e9ddff, #cbb4ff); box-shadow: 0 18px 38px rgba(85,55,140,.15), inset 0 1px 0 rgba(255,255,255,.82); transform: none; }
+.highfive-voice::after { display: none; }
+.highfive-voice.is-recording { background: linear-gradient(145deg, #ffdfe5, #ffb9c5); }
+.highfive-voice.has-recording { background: linear-gradient(145deg, #dcf6e7, #afe1c3); }
+.highfive-voice-heading > span { width: 46px; height: 46px; background: rgba(255,255,255,.62); box-shadow: 0 8px 17px rgba(50,40,70,.08); font-size: 23px; }
+.highfive-voice-heading strong { font-size: 16px; font-weight: 850; }
+.highfive-record-button { min-height: 48px; background: #050505; font-size: 13px; }
+.highfive-recording-row button,
+.highfive-voice-ready button { border: 0; background: rgba(255,255,255,.66); }
+
+.highfive-emoji-field { padding: 18px; border: 1px solid rgba(255,255,255,.9); border-radius: 28px; background: rgba(255,255,255,.52); box-shadow: 0 15px 34px rgba(35,38,48,.08), inset 0 1px 0 white; }
+.highfive-emoji-options { grid-template-columns: repeat(9, 1fr); gap: 8px; }
+.highfive-emoji-options button { border: 0; border-radius: 16px; background: rgba(118,118,128,.08); box-shadow: none; }
+.highfive-emoji-options button:hover { background: white; box-shadow: 0 9px 18px rgba(35,38,48,.1); transform: translateY(-3px) scale(1.05); }
+.highfive-emoji-options button.is-selected { outline: 3px solid #080808; background: #ffe767; box-shadow: 0 10px 22px rgba(74,60,10,.15); transform: translateY(-2px) scale(1.04); }
+
+.highfive-primary,
+.highfive-secondary { min-height: 58px; border: 0; border-radius: 999px; font-size: 16px; }
+.highfive-primary { background: #050505; box-shadow: 0 15px 34px rgba(0,0,0,.22); color: white; }
+.highfive-secondary { background: #050505; box-shadow: 0 15px 34px rgba(0,0,0,.18); color: white; }
+.highfive-form-hint { color: #a34858; }
+
+.highfive-sent-check { border: 0; border-radius: 32px; background: linear-gradient(145deg, #fff383, #ffc928); box-shadow: 0 22px 45px rgba(195,137,0,.25), inset 0 1px 0 white; transform: rotate(-5deg); }
+.highfive-sent-summary { border: 1px solid white; border-radius: 28px; background: linear-gradient(145deg, #e8f6ff, #c9e9ff); box-shadow: 0 18px 40px rgba(35,80,115,.13), inset 0 1px 0 white; transform: none; }
+.highfive-shell footer { font-family: inherit; transform: none; }
+
+@media (max-width: 700px) {
+  .highfive-shell { padding: 15px 10px 18px; }
+  .highfive-card { border-radius: 34px; box-shadow: 0 24px 58px rgba(31,35,48,.16); }
+  .highfive-stage,
+  .highfive-form-stage,
+  .highfive-sent-stage { width: calc(100% - 30px); padding: 42px 0 48px; }
+  .highfive-stage h1 { max-width: 340px; font-size: 50px; }
+  .highfive-lead { font-size: 16px; }
+  .highfive-hero-stickers { top: 27px; right: -2px; gap: 5px; }
+  .highfive-hero-stickers span { width: 40px; height: 40px; border-radius: 14px; font-size: 20px; }
+  .highfive-hero-stickers span:nth-child(3) { width: 34px; height: 34px; }
+  .highfive-gesture-tabs { gap: 10px; margin-top: 34px; }
+  .highfive-gesture-tabs button { display: flex; min-height: 142px; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 13px; border-radius: 24px; }
+  .highfive-gesture-tabs button > span { width: 64px; height: 64px; border-radius: 21px; font-size: 37px; }
+  .highfive-gesture-tabs button strong { align-self: auto; margin-top: 9px; font-size: 15px; }
+  .highfive-gesture-tabs button small { align-self: auto; margin: 1px 0 0; font-size: 10px; }
+  .highfive-camera { border-width: 4px; border-radius: 29px; }
+  .highfive-emoji-field { padding: 14px; border-radius: 24px; }
+  .highfive-emoji-options { grid-template-columns: repeat(6, 1fr); }
+  .highfive-shell::before,
+  .highfive-shell::after { display: none; }
+}
+
+/* Warm, human, letter-like direction */
+:root {
+  --ink: #302a25;
+  --muted: #7b7269;
+  --paper: #eee7dc;
+  --pink: #cf7f78;
+  --pink-soft: #f2d8d1;
+  --blue: #667f91;
+  --blue-soft: #e4edf0;
+  --mint: #dce8d9;
+  --lavender: #e6dfeb;
+  --yellow: #efd98b;
+  --line: rgba(67, 56, 46, 0.14);
+}
+
+body {
+  background: #eee8df;
+  color: var(--ink);
+  font-family: "Avenir Next", Avenir, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.highfive-shell::before,
+.highfive-shell::after,
+.highfive-orb,
+.highfive-hero-stickers { display: none; }
+
+.highfive-shell { padding-top: 28px; }
+.highfive-brand { width: min(880px, 100%); }
+.highfive-mark { width: 42px; height: 42px; border: 1px solid rgba(67,56,46,.14); border-radius: 50% 48% 46% 52%; background: #d9a07f; box-shadow: 0 8px 18px rgba(82,53,38,.14); color: #fffaf2; font-family: Georgia, serif; font-size: 25px; }
+.highfive-brand-copy strong { color: #2f2924; font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif; font-size: 24px; font-weight: 700; letter-spacing: -.04em; }
+.highfive-brand-copy small { color: #82786f; font-size: 11px; }
+
+.highfive-card { width: min(880px, 100%); border: 1px solid rgba(89,72,57,.12); border-radius: 32px; background: #f7f3ec; box-shadow: 0 25px 70px rgba(71,58,45,.13), 0 2px 7px rgba(71,58,45,.05); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.highfive-stage { width: min(740px, calc(100% - 64px)); padding: 60px 0 68px; }
+.highfive-stage h1 { max-width: 650px; margin: 11px 0 14px; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: clamp(50px, 7vw, 70px); font-weight: 600; letter-spacing: -.055em; line-height: .98; }
+.highfive-eyebrow { padding: 0; border-radius: 0; background: transparent; color: #9a665a; font-family: "Avenir Next", Avenir, sans-serif; font-size: 10px; font-weight: 800; letter-spacing: .14em; }
+.highfive-lead { max-width: 600px; color: #746b62; font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif; font-size: 19px; font-weight: 400; letter-spacing: -.015em; line-height: 1.45; }
+
+.highfive-gesture-tabs { gap: 13px; margin: 38px 0 34px; }
+.highfive-gesture-tabs button { min-height: 138px; grid-template-columns: 82px 1fr; column-gap: 16px; padding: 18px; border: 1px solid rgba(78,63,50,.1); border-radius: 22px; box-shadow: 0 10px 25px rgba(68,56,45,.08); }
+.highfive-gesture-tabs button::after { display: none; }
+.highfive-gesture-tabs button:nth-child(1) { background: #dfe8e9; }
+.highfive-gesture-tabs button:nth-child(2) { background: #f0d9d4; }
+.highfive-gesture-tabs button:nth-child(3) { background: #efe2ae; }
+.highfive-gesture-tabs button:nth-child(4) { background: #e4dce7; }
+.highfive-gesture-tabs button > span { width: 78px; height: 78px; border: 0; border-radius: 20px; background: rgba(255,252,245,.65); box-shadow: none; font-size: 44px; filter: none; }
+.highfive-gesture-tabs button strong { color: #332d28; font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif; font-size: 19px; font-weight: 600; letter-spacing: -.025em; }
+.highfive-gesture-tabs button small { color: rgba(55,46,39,.58); font-size: 11px; font-weight: 600; }
+.highfive-gesture-tabs button:hover:not(:disabled) { box-shadow: 0 14px 30px rgba(68,56,45,.12); transform: translateY(-2px) !important; }
+.highfive-gesture-tabs button.is-selected { outline: 3px solid #f7f3ec; box-shadow: 0 0 0 2px #4a3d34, 0 14px 32px rgba(68,56,45,.13); transform: translateY(-2px) !important; }
+
+.highfive-capture-copy > div > span { background: #fffaf0; box-shadow: 0 6px 14px rgba(68,56,45,.08); }
+.highfive-capture-copy strong { font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif; font-weight: 600; }
+.highfive-camera { border: 4px solid #332d29; border-radius: 28px; box-shadow: 0 18px 42px rgba(47,39,33,.2); }
+
+.highfive-form-stage { width: min(680px, calc(100% - 64px)); margin: 38px auto; padding: 62px 58px 66px; border: 1px solid rgba(89,72,57,.12); border-radius: 10px; background: #fffdf7; box-shadow: 0 18px 45px rgba(71,58,45,.12), 0 2px 5px rgba(71,58,45,.04); }
+.highfive-form-stage::after { position: absolute; top: 42px; right: 45px; display: grid; width: 58px; height: 66px; place-items: center; border: 1px dashed rgba(108,81,62,.44); background: #f2e5cd; color: #8f6652; content: "💌"; font-size: 25px; transform: rotate(2deg); }
+.highfive-form-stage h1 { max-width: 470px; font-size: clamp(46px, 7vw, 61px); }
+.highfive-form-stage .highfive-lead { max-width: 470px; }
+.highfive-back { margin-top: -31px; padding: 7px 0; background: transparent; color: #81685a; font-size: 12px; }
+.highfive-success-pill { margin: 0 0 30px; background: #e6ecdf; box-shadow: none; color: #52604d; }
+
+.highfive-field { margin-top: 28px; }
+.highfive-field > span,
+.highfive-emoji-field legend { color: #65594f; font-size: 11px; letter-spacing: .04em; }
+.highfive-field input,
+.highfive-field textarea { border: 0; border-radius: 0; background: transparent; box-shadow: none; color: #332d28; font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif; font-size: 18px; }
+.highfive-field input { height: 48px; padding: 0 3px; border-bottom: 1px solid rgba(91,75,61,.28); }
+.highfive-field textarea { min-height: 132px; padding: 5px 3px 28px; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgba(91,75,61,.16) 31px, rgba(91,75,61,.16) 32px); line-height: 32px; }
+.highfive-field input:focus,
+.highfive-field textarea:focus { border-color: rgba(91,75,61,.55); background-color: rgba(246,239,227,.35); box-shadow: none; transform: none; }
+
+.highfive-voice { margin-top: 30px; padding: 18px 19px; border: 1px solid rgba(91,75,61,.13); border-radius: 14px; background: #f1e9d9; box-shadow: none; }
+.highfive-voice.is-recording { background: #f2ddda; }
+.highfive-voice.has-recording { background: #e4ede2; }
+.highfive-voice-heading > span { width: 42px; height: 42px; border-radius: 50%; background: #fffaf0; box-shadow: none; }
+.highfive-voice-heading strong { color: #3f3731; font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif; font-size: 16px; font-weight: 600; }
+.highfive-voice-heading small { color: #81776e; }
+.highfive-record-button { background: #3a322c; box-shadow: none; }
+
+.highfive-emoji-field { margin-top: 30px; padding: 23px 0 0; border: 0; border-top: 1px solid rgba(91,75,61,.16); border-radius: 0; background: transparent; box-shadow: none; }
+.highfive-emoji-options { gap: 7px; }
+.highfive-emoji-options button { border: 1px solid rgba(91,75,61,.1); border-radius: 12px; background: #f7f1e6; }
+.highfive-emoji-options button:hover { background: #fffaf0; box-shadow: 0 6px 13px rgba(68,56,45,.08); }
+.highfive-emoji-options button.is-selected { outline: 2px solid #4a3d34; background: #efdc98; box-shadow: none; }
+
+.highfive-primary,
+.highfive-secondary { background: #3a322c; box-shadow: 0 11px 24px rgba(57,45,37,.18); color: #fffaf2; font-family: "Avenir Next", Avenir, sans-serif; font-weight: 700; }
+.highfive-form-hint { color: #9a665a; }
+.highfive-prototype-note { color: #9b928a; }
+
+.highfive-sent-stage h1 { max-width: none; }
+.highfive-sent-check { background: #efd98b; box-shadow: 0 15px 30px rgba(98,78,33,.16); }
+.highfive-sent-summary { border: 1px solid rgba(91,75,61,.12); border-radius: 12px; background: #fffaf0; box-shadow: 0 13px 28px rgba(68,56,45,.09); }
+.highfive-shell footer { color: #877c72; font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif; font-size: 11px; }
+
+@media (max-width: 700px) {
+  .highfive-card { border-radius: 25px; }
+  .highfive-stage { width: calc(100% - 30px); }
+  .highfive-stage h1 { font-size: 49px; }
+  .highfive-gesture-tabs button { min-height: 132px; padding: 12px; }
+  .highfive-gesture-tabs button > span { width: 62px; height: 62px; border-radius: 17px; font-size: 36px; }
+  .highfive-form-stage { width: calc(100% - 22px); margin: 12px auto; padding: 48px 25px 52px; }
+  .highfive-form-stage::after { top: 30px; right: 24px; width: 46px; height: 54px; font-size: 20px; }
+  .highfive-back { margin-top: -23px; }
+}
+
+/* Afacad planner: ruled paper, quiet color, and four gestures in one view */
+body {
+  background-color: #f2efe7;
+  background-image:
+    linear-gradient(rgba(74, 82, 82, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74, 82, 82, 0.055) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: #282723;
+  font-family: var(--font-afacad), Afacad, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.highfive-brand-copy strong,
+.highfive-stage h1,
+.highfive-form-stage h1,
+.highfive-sent-stage h1,
+.highfive-gesture-tabs button strong,
+.highfive-capture-copy strong,
+.highfive-field input,
+.highfive-field textarea,
+.highfive-voice-heading strong,
+.highfive-primary,
+.highfive-secondary,
+.highfive-shell footer {
+  font-family: var(--font-afacad), Afacad, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.highfive-shell { padding-top: 24px; }
+.highfive-card {
+  border: 1px solid rgba(54, 58, 57, 0.13);
+  border-radius: 24px;
+  background-color: rgba(250, 249, 244, 0.97);
+  background-image:
+    linear-gradient(rgba(71, 80, 80, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(71, 80, 80, 0.035) 1px, transparent 1px);
+  background-size: 22px 22px;
+  box-shadow: 0 24px 65px rgba(57, 54, 46, 0.12);
+}
+
+.highfive-mark {
+  border-radius: 12px;
+  background: #e9dd7f;
+  color: #2d2b26;
+  font-family: var(--font-afacad), Afacad, sans-serif;
+  font-weight: 700;
+}
+.highfive-brand-copy strong { font-size: 25px; font-weight: 700; letter-spacing: -.045em; }
+.highfive-brand-copy small { font-size: 12px; }
+.highfive-stage h1 { font-size: clamp(52px, 7vw, 72px); font-weight: 700; letter-spacing: -.055em; }
+.highfive-eyebrow {
+  display: inline-flex;
+  padding: 5px 11px 4px;
+  border-radius: 999px;
+  background: #d8dcda;
+  color: #343632;
+  font-family: var(--font-afacad), Afacad, sans-serif;
+  font-size: 11px;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: .08em;
+}
+.highfive-lead {
+  color: #696861;
+  font-family: var(--font-afacad), Afacad, sans-serif;
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: -.01em;
+}
+
+.highfive-gesture-tabs {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 34px 0 32px;
+}
+.highfive-gesture-tabs button {
+  display: flex;
+  min-width: 0;
+  min-height: 160px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 13px 13px 14px;
+  border: 1px solid rgba(62, 67, 65, 0.14);
+  border-radius: 11px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 27px,
+    rgba(67, 75, 74, 0.12) 27px,
+    rgba(67, 75, 74, 0.12) 28px
+  );
+  box-shadow: 0 8px 17px rgba(57, 55, 48, 0.08);
+}
+.highfive-gesture-tabs button:nth-child(1),
+.highfive-gesture-tabs button:nth-child(3) { background-color: #f1ec9e; }
+.highfive-gesture-tabs button:nth-child(2),
+.highfive-gesture-tabs button:nth-child(4) { background-color: #dce1e1; }
+.highfive-gesture-tabs button > span {
+  width: 60px;
+  height: 60px;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255,255,255,.58);
+  font-size: 35px;
+}
+.highfive-gesture-tabs button strong {
+  align-self: auto;
+  margin-top: 14px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.05;
+}
+.highfive-gesture-tabs button small {
+  align-self: auto;
+  margin-top: 5px;
+  font-size: 10px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.highfive-gesture-tabs button.is-selected {
+  outline: 3px solid #faf9f4;
+  box-shadow: 0 0 0 2px #34342f, 0 12px 24px rgba(57,55,48,.12);
+}
+
+.highfive-capture-copy strong { font-size: 18px; font-weight: 700; }
+.highfive-camera { border-radius: 20px; }
+
+.highfive-form-stage {
+  border-radius: 8px;
+  background-color: #fffef9;
+  background-image:
+    linear-gradient(rgba(73, 82, 81, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(73, 82, 81, 0.045) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.highfive-form-stage::after {
+  width: auto;
+  height: auto;
+  padding: 6px 13px 5px;
+  border: 0;
+  border-radius: 999px;
+  background: #d7dcda;
+  color: #393b37;
+  content: "A NOTE";
+  font-family: var(--font-afacad), Afacad, sans-serif;
+  font-size: 11px;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: .08em;
+  transform: rotate(-2deg);
+}
+.highfive-form-stage h1 { font-weight: 700; letter-spacing: -.05em; }
+.highfive-field > span,
+.highfive-emoji-field legend { font-size: 12px; font-style: italic; font-weight: 600; }
+.highfive-field input,
+.highfive-field textarea { font-size: 18px; font-weight: 500; }
+.highfive-voice {
+  border-radius: 8px;
+  background-color: #dfe3e2;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 29px,
+    rgba(67,75,74,.1) 29px,
+    rgba(67,75,74,.1) 30px
+  );
+}
+.highfive-voice.is-recording { background-color: #efd9d4; }
+.highfive-voice.has-recording { background-color: #dfe9d9; }
+.highfive-voice-heading strong { font-weight: 700; }
+.highfive-emoji-field {
+  padding: 20px 18px 18px;
+  border: 1px solid rgba(75,72,52,.12);
+  border-radius: 8px;
+  background: #f3eda7;
+}
+.highfive-emoji-options button { border-radius: 9px; background: rgba(255,255,255,.55); }
+.highfive-primary,
+.highfive-secondary { border-radius: 12px; font-weight: 700; }
+
+@media (max-width: 700px) {
+  .highfive-shell { padding: 10px 7px 15px; }
+  .highfive-card { border-radius: 16px; }
+  .highfive-stage { width: calc(100% - 20px); }
+  .highfive-stage h1 { font-size: 46px; }
+  .highfive-gesture-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+  .highfive-gesture-tabs button { min-height: 116px; padding: 7px 6px 8px; border-radius: 8px; }
+  .highfive-gesture-tabs button > span { width: 44px; height: 44px; border-radius: 7px; font-size: 27px; }
+  .highfive-gesture-tabs button strong { margin-top: 9px; font-size: 12px; line-height: .95; }
+  .highfive-gesture-tabs button small { margin-top: 4px; font-size: 8px; line-height: 1; }
+  .highfive-form-stage { width: calc(100% - 14px); padding: 48px 20px 48px; }
+  .highfive-form-stage::after { top: 24px; right: 20px; font-size: 9px; }
+}
+/* Public privacy affordance shared by the invite and conversation views. */
+.hey-privacy-link {
+  position: fixed;
+  right: 1rem;
+  bottom: 0.8rem;
+  z-index: 50;
+  color: rgba(255, 249, 235, 0.72);
+  font: 500 0.8rem/1 var(--font-space-grotesk), sans-serif;
+  text-decoration: none;
+}
+
+.hey-privacy-link:hover,
+.hey-privacy-link:focus-visible { color: #fff9eb; }
+
+.hey-privacy-page {
+  min-height: 100vh;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 5rem 1.5rem;
+  color: #fff9eb;
+  font: 400 1.05rem/1.65 var(--font-afacad), sans-serif;
+}
+
+.hey-privacy-page h1 { font: 600 3rem/1 var(--font-space-grotesk), sans-serif; }
+.hey-privacy-page a { color: #ffd86b; }
